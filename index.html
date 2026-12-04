@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic Homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Blog layout: name and emoji buttons on top; home is a post feed beside a sidebar; each post, papers, talks and about get a page of their own. */
+:root{--bg:#fff;--card:#fff;--ink:#1b1b1b;--muted:#62666d;--line:#d8d8d3;--accent:#1f4f8f;--tint:#e1e8f2;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0e0e10;--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2e33;--accent:#8fb6ee;--tint:#22314a;--c-blog:#EA7880;--c-papers:#72A9DE;--c-talks:#6CBCA4;--c-palettes:#DEAA55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#0e0e10;--ink:#e8e8e6;--muted:#9a9ea6;--line:#2c2e33;--accent:#8fb6ee;--tint:#22314a;--c-blog:#EA7880;--c-papers:#72A9DE;--c-talks:#6CBCA4;--c-palettes:#DEAA55;color-scheme:dark}
+html.idle:root{--bg:#050507;--card:rgba(16,17,23,.72);--ink:#e8e8e6;--muted:#a3a7af;--line:#2b2e36;--accent:#8fb6ee;--tint:rgba(143,182,238,.16);--c-blog:#EA7880;--c-papers:#72A9DE;--c-talks:#6CBCA4;--c-palettes:#DEAA55;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.15}
+.site{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px 36px}
+.js .view{display:none}
+.js .view.on{display:block}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0}
+#night{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.5s ease;pointer-events:none;display:block}
+html.idle #night{opacity:1}
+html.fade body,html.fade body *{transition:color 1.2s ease,background-color 1.2s ease,border-color 1.2s ease,fill 1.2s ease,stroke 1.2s ease}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<canvas id="night" aria-hidden="true"></canvas>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<symbol id="i-sun" viewBox="0 0 36 36"><path d="M18 11.5A6.5 6.5 0 1 1 17.99 11.5ZM18 3.5V7M18 29V32.5M3.5 18H7M29 18H32.5M7.75 7.75L10.22 10.22M25.78 25.78L28.25 28.25M7.75 28.25L10.22 25.78M25.78 10.22L28.25 7.75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--sw,.6px)"/></symbol>
+<symbol id="i-moon" viewBox="0 0 36 36"><path d="M27.5 22.6A11 11 0 0 1 13.4 8.5 11.5 11.5 0 1 0 27.5 22.6Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--sw,.6px)"/></symbol>
+<symbol id="i-ext" viewBox="0 0 36 36"><path d="M15 8H9a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-6M20 6h10v10M30 6L16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:var(--sw,1px)"/></symbol>
+<symbol id="i-blog" viewBox="0 0 36 36"><path d="M9.5 10.5L20.5 10.5M9.5 15L20.5 15M9.5 19.5L17.5 19.5M9.5 24L15 24M16.15 26.04L17.96 27.85M17.96 27.85L15.5 28.5 16.15 26.04M16.15 26.04L17.13 22.35M21.65 26.87L17.13 22.35M17.13 22.35L25 14.47 24.99 7.21 24.77 6.35 24.49 5.83 23.9 5.18 23.41 4.85 22.87 4.63 22 4.5 8 4.5 7.13 4.63 6.33 5.01 5.68 5.6 5.35 6.09 5.13 6.63 5 7.5 5 28 5.13 28.87 5.51 29.67 5.88 30.12 6.33 30.49 7.13 30.87 7.71 30.99 22 31 22.87 30.87 23.67 30.49 24.12 30.12 24.65 29.41 24.87 28.87 25 28 25 23.53 21.65 26.87M26.32 13.16L17.13 22.35M21.65 26.87L17.96 27.85M21.65 26.87L20.17 25.39 29.36 16.2 30.84 17.68M21.65 26.87L30.84 17.68M30.84 17.68L26.32 13.16M28.16 11.32L26.32 13.16M28.16 11.32L32.68 15.84 34.5 14.01 34.69 13.72 34.83 13.4 34.91 12.87 34.87 12.52 34.69 12.02 34.5 11.73 32.27 9.5 31.98 9.31 31.65 9.17 31.13 9.09 30.78 9.13 30.44 9.23 30.13 9.4 29.85 9.62ZM30.84 17.68L32.68 15.84 28.16 11.32" fill="none" style="stroke:var(--c-blog,#D44C55);stroke-width:var(--sw,.6px)" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-papers" viewBox="0 0 36 36"><path d="M10.5 10L18.5 10M10.5 15.5L25.5 15.5M10.5 19.5L25.5 19.5M10.5 23.5L25.5 23.5M10.5 27.5L19.5 27.5M30 11L22.5 3.5M30 11L24.3 10.99 23.73 10.85 23.39 10.66 23.09 10.41 22.74 9.94 22.59 9.58 22.51 9.2 22.5 3.5M22.5 3.5L8.75 3.51 8.27 3.61 7.61 3.92 7.23 4.23 6.8 4.82 6.55 5.51 6.5 6 6.5 30.5 6.55 30.99 6.69 31.46 6.92 31.89 7.23 32.27 7.61 32.58 8.04 32.81 8.51 32.95 9 33 27.5 33 27.99 32.95 28.46 32.81 28.89 32.58 29.27 32.27 29.58 31.89 29.81 31.46 29.95 30.99 30 30.5 30 11" fill="none" style="stroke:var(--c-papers,#387CBA);stroke-width:var(--sw,.6px)" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-talks" viewBox="0 0 36 36"><path d="M21.88 21.76L21.35 21.56 14.23 17.11 13.82 16.72M13.82 16.72L8.31 29.85 8.25 30.4 8.33 30.81 8.6 31.3 9.02 31.67 10.67 32.69 11.06 32.84 11.48 32.88 11.76 32.84 12.02 32.76 12.39 32.55 12.6 32.37 21.88 21.76M19.8 16.12L16.12 13.82 15.73 13.7 15.32 13.69 14.8 13.86 14.48 14.12 13.71 15.3 13.59 15.7 13.57 15.97 13.64 16.37 13.82 16.72M16.09 10.73L18.64 12.32M17 7.76L20.23 9.78M17.26 14.53L19.8 16.12M22.89 18.05L24.01 18 24.71 17.87 25.39 17.68 26.04 17.42 26.67 17.1 27.27 16.72 27.82 16.28 28.33 15.79 28.79 15.25 29.19 14.67 29.54 14.06 29.82 13.41 30.04 12.74 30.19 12.05 30.27 11.35 30.28 10.64 30.23 9.93 30.1 9.24 29.91 8.56 29.65 7.9 29.33 7.27 28.95 6.68 28.51 6.12 28.02 5.61 27.48 5.16 26.9 4.75 26.29 4.41 25.64 4.13 24.97 3.91 24.28 3.76 23.57 3.68 22.87 3.66 22.16 3.72 21.47 3.84 20.79 4.04 20.13 4.29 19.5 4.62 18.91 5 18.35 5.44 17.84 5.93 17.38 6.46 16.98 7.04 16.64 7.66 16.35 8.31 16.14 8.98 15.99 9.67 15.9 10.37 15.89 11.08 15.95 11.78 16.07 12.48 16.26 13.16 16.71 14.19 17.26 14.53M18.64 12.32L17.26 14.53M18.64 12.32L21.18 13.91M20.23 9.78L18.64 12.32M19.27 5.64L21.81 7.23M19.8 16.12L22.89 18.05M21.18 13.91L19.8 16.12M20.23 9.78L22.77 11.37M21.81 7.23L20.23 9.78M21.18 13.91L23.72 15.5M22.77 11.37L21.18 13.91M21.81 7.23L24.36 8.82M23.88 3.93L21.81 7.23M21.88 21.76L22.27 21.77 22.54 21.7 23.01 21.43 23.28 21.12 23.81 20.27 23.97 19.89 24.01 19.35 23.84 18.83 23.48 18.42 22.89 18.05M23.72 15.5L22.35 17.71M22.77 11.37L25.31 12.96M24.36 8.82L22.77 11.37M23.72 15.5L26.27 17.09M25.31 12.96L23.72 15.5M24.36 8.82L26.9 10.41M26.8 4.92L24.36 8.82M25.31 12.96L28.54 14.97M26.9 10.41L25.31 12.96M26.9 10.41L29.45 12M28.97 7.11L26.9 10.41M12.2 23.28L12.3 22.85 12.45 22.63 12.65 22.47 13.08 22.35 13.5 22.44 16.94 24.61 17.11 24.82 17.22 25.15 17.21 25.41 17.13 25.66 16.92 25.94 16.61 26.12 16.26 26.16 15.93 26.07 12.55 23.96 12.32 23.7Z" fill="none" style="stroke:var(--c-talks,#3F8B77);stroke-width:var(--sw,.6px)" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-palettes" viewBox="0 0 36 36"><path d="M7 21.6L7.05 21.09 7.2 20.61 7.44 20.16 7.76 19.76 8.16 19.44 8.61 19.2 9.09 19.05 9.6 19 10.11 19.05 10.59 19.2 11.04 19.44 11.44 19.76 11.76 20.16 12 20.61 12.15 21.09 12.2 21.6 12.15 22.11 12 22.59 11.76 23.04 11.44 23.44 11.04 23.76 10.59 24 10.11 24.15 9.6 24.2 9.09 24.15 8.61 24 8.16 23.76 7.76 23.44 7.44 23.04 7.2 22.59 7.05 22.11ZM7.3 14.2L7.35 13.67 7.51 13.17 7.76 12.7 8.09 12.29 8.5 11.96 8.97 11.71 9.47 11.55 10 11.5 10.53 11.55 11.03 11.71 11.5 11.96 11.91 12.29 12.24 12.7 12.49 13.17 12.65 13.67 12.7 14.2 12.65 14.73 12.49 15.23 12.24 15.7 11.91 16.11 11.5 16.44 11.03 16.69 10.53 16.85 10 16.9 9.47 16.85 8.97 16.69 8.5 16.44 8.09 16.11 7.76 15.7 7.51 15.23 7.35 14.73ZM12.9 9.6L12.95 9.07 13.11 8.57 13.36 8.1 13.69 7.69 14.1 7.36 14.57 7.11 15.07 6.95 15.6 6.9 16.13 6.95 16.63 7.11 17.1 7.36 17.51 7.69 17.84 8.1 18.09 8.57 18.25 9.07 18.3 9.6 18.25 10.13 18.09 10.63 17.84 11.1 17.51 11.51 17.1 11.84 16.63 12.09 16.13 12.25 15.6 12.3 15.07 12.25 14.57 12.09 14.1 11.84 13.69 11.51 13.36 11.1 13.11 10.63 12.95 10.13ZM14.94 4.76L13.5 5.09 12.11 5.53 10.8 6.08 9.56 6.74 8.41 7.5 7.35 8.36 6.39 9.31 5.53 10.34 4.79 11.46 4.16 12.64 3.66 13.89 3.3 15.21 3.08 16.58 3 18 3.06 19.4 3.26 20.76 3.57 22.07 4 23.32 4.54 24.5 5.19 25.61 5.95 26.65 6.8 27.6 7.75 28.46 8.78 29.23 9.9 29.9 11.1 30.46 12.37 30.91 13.72 31.23 15.13 31.43 16.6 31.5 17.54 31.46 18.42 31.36 19.24 31.19 19.99 30.97 20.67 30.68 21.28 30.35 21.83 29.97 22.31 29.55 22.72 29.09 23.06 28.6 23.33 28.08 23.53 27.53 23.66 26.97 23.71 26.39 23.69 25.8 23.51 24.73 23.49 23.88 23.65 23.16 23.79 22.85 24.2 22.34 24.46 22.14 25.09 21.84 25.85 21.71 26.72 21.73 27.73 21.88 28.25 21.91 29.29 21.8 30.27 21.47 30.72 21.22 31.15 20.91 31.55 20.55 31.9 20.14 32.22 19.67 32.49 19.14 32.7 18.56 32.87 17.93 32.97 17.24 33 16.5 32.92 15.29 32.7 14.12 32.34 12.98 31.85 11.88 31.23 10.84 30.5 9.85 29.64 8.92 28.69 8.06 27.63 7.28 26.48 6.58 25.25 5.97 23.93 5.46 22.54 5.05 21.08 4.75 19.57 4.56 18 4.5 16.45 4.57ZM18.42 23.28L18.83 23.5 19.2 23.8 19.5 24.17 19.72 24.58 19.85 25.03 19.9 25.5 19.85 25.97 19.72 26.42 19.5 26.83 19.2 27.2 18.83 27.5 18.42 27.72 17.97 27.85 17.5 27.9 17.03 27.85 16.58 27.72 16.17 27.5 15.8 27.2 15.5 26.83 15.28 26.42 15.15 25.97 15.1 25.5 15.15 25.03 15.28 24.58 15.5 24.17 15.8 23.8 16.17 23.5 16.58 23.28 17.03 23.15 17.5 23.1 17.97 23.15ZM19.9 9.8L19.95 9.27 20.11 8.77 20.36 8.3 20.69 7.89 21.1 7.56 21.57 7.31 22.07 7.15 22.6 7.1 23.13 7.15 23.63 7.31 24.1 7.56 24.51 7.89 24.84 8.3 25.09 8.77 25.25 9.27 25.3 9.8 25.25 10.33 25.09 10.83 24.84 11.3 24.51 11.71 24.1 12.04 23.63 12.29 23.13 12.45 22.6 12.5 22.07 12.45 21.57 12.29 21.1 12.04 20.69 11.71 20.36 11.3 20.11 10.83 19.95 10.33ZM25.1 14.6L25.15 14.11 25.29 13.64 25.52 13.21 25.83 12.83 26.21 12.52 26.64 12.29 27.11 12.15 27.6 12.1 28.09 12.15 28.56 12.29 28.99 12.52 29.37 12.83 29.68 13.21 29.91 13.64 30.05 14.11 30.1 14.6 30.05 15.09 29.91 15.56 29.68 15.99 29.37 16.37 28.99 16.68 28.56 16.91 28.09 17.05 27.6 17.1 27.11 17.05 26.64 16.91 26.21 16.68 25.83 16.37 25.52 15.99 25.29 15.56 25.15 15.09Z" fill="none" style="stroke:var(--c-palettes,#C1892E);stroke-width:var(--sw,.6px)" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-about" viewBox="0 0 36 36"><path style="stroke-width:var(--sw,.6px)" d="M27.18 5.8C26.76 5.62 25.46 5.02 24.67 4.72C23.88 4.43 23.15 4.21 22.44 4.02C21.73 3.84 21.1 3.71 20.41 3.63C19.72 3.54 19.07 3.5 18.29 3.5C17.51 3.5 16.57 3.55 15.74 3.65C14.91 3.76 14.06 3.94 13.3 4.13C12.54 4.32 11.9 4.53 11.18 4.81C10.46 5.1 9.34 5.68 8.98 5.85M4.94 13.83C5.37 13.36 6.84 11.71 7.53 11.05C8.22 10.38 8.59 10.2 9.1 9.85C9.61 9.5 10.06 9.23 10.59 8.96C11.11 8.69 11.67 8.45 12.26 8.24C12.84 8.03 13.47 7.84 14.1 7.69C14.73 7.54 15.4 7.42 16.03 7.34C16.67 7.26 17.28 7.22 17.92 7.22C18.57 7.22 19.29 7.27 19.93 7.34C20.57 7.42 21.15 7.51 21.77 7.65C22.38 7.8 23.03 7.99 23.62 8.2C24.2 8.41 24.75 8.64 25.29 8.91C25.83 9.18 26.36 9.49 26.87 9.83C27.39 10.17 27.68 10.28 28.37 10.95C29.07 11.61 30.61 13.35 31.06 13.83M7.49 28.04C7.32 27.42 6.69 25.27 6.49 24.34C6.29 23.41 6.31 23.04 6.28 22.47C6.26 21.89 6.27 21.41 6.33 20.88C6.38 20.34 6.49 19.76 6.61 19.25C6.74 18.74 6.89 18.28 7.08 17.81C7.28 17.34 7.5 16.91 7.77 16.46C8.05 16.01 8.38 15.54 8.74 15.12C9.09 14.69 9.5 14.27 9.92 13.9C10.34 13.53 10.77 13.2 11.24 12.88C11.71 12.57 12.23 12.28 12.74 12.04C13.26 11.8 13.78 11.6 14.34 11.43C14.91 11.26 15.54 11.12 16.14 11.03C16.74 10.94 17.32 10.89 17.93 10.89C18.55 10.88 19.23 10.92 19.83 10.99C20.44 11.07 20.93 11.16 21.54 11.35C22.15 11.55 22.84 11.81 23.5 12.16C24.15 12.51 24.9 13.01 25.47 13.45C26.03 13.9 26.45 14.31 26.9 14.83C27.34 15.36 27.78 15.97 28.14 16.6C28.5 17.23 28.81 17.91 29.04 18.63C29.28 19.35 29.47 20.25 29.54 20.92C29.62 21.6 29.58 22.15 29.48 22.67C29.37 23.2 29.17 23.66 28.91 24.06C28.65 24.46 28.29 24.82 27.94 25.07C27.58 25.32 27.2 25.49 26.76 25.59C26.31 25.69 25.73 25.72 25.26 25.66C24.78 25.6 24.28 25.41 23.93 25.24C23.57 25.07 23.37 24.89 23.12 24.65C22.88 24.4 22.72 24.41 22.46 23.77C22.19 23.12 21.78 21.47 21.51 20.78C21.25 20.1 21.16 20 20.85 19.66C20.55 19.32 20.11 18.95 19.68 18.73C19.24 18.51 18.76 18.36 18.24 18.33C17.72 18.31 17.07 18.38 16.56 18.58C16.05 18.78 15.53 19.12 15.16 19.53C14.79 19.93 14.51 20.45 14.34 21C14.17 21.56 14.14 22.28 14.15 22.84C14.15 23.4 14.25 23.86 14.37 24.37C14.49 24.89 14.65 25.42 14.86 25.92C15.06 26.42 15.3 26.9 15.59 27.36C15.87 27.82 16.2 28.28 16.56 28.7C16.92 29.12 17.34 29.53 17.76 29.9C18.18 30.26 18.3 30.45 19.09 30.88C19.89 31.32 21.96 32.23 22.53 32.5M14.75 32.2C14.44 31.84 13.42 30.74 12.91 30.07C12.4 29.4 12.05 28.84 11.7 28.16C11.35 27.49 11.03 26.76 10.8 26.02C10.57 25.28 10.41 24.42 10.32 23.71C10.23 22.99 10.21 22.37 10.27 21.72C10.32 21.08 10.46 20.42 10.67 19.82C10.88 19.22 11.16 18.63 11.52 18.09C11.88 17.56 12.31 17.05 12.83 16.6C13.35 16.14 13.98 15.69 14.62 15.38C15.25 15.07 15.93 14.85 16.65 14.73C17.37 14.62 18.21 14.59 18.94 14.68C19.67 14.76 20.36 14.95 21.01 15.22C21.66 15.5 22.29 15.87 22.85 16.32C23.4 16.77 23.93 17.37 24.34 17.93C24.74 18.5 25 19.01 25.27 19.73C25.53 20.46 25.82 21.85 25.93 22.28M27.5 29.13C27.09 29.13 25.67 29.18 25.01 29.15C24.35 29.12 24.04 29.08 23.55 28.97C23.07 28.85 22.57 28.68 22.11 28.46C21.65 28.24 21.2 27.97 20.79 27.66C20.38 27.34 19.99 26.99 19.64 26.58C19.3 26.17 18.98 25.68 18.73 25.2C18.48 24.72 18.3 24.26 18.15 23.69C17.99 23.13 17.86 22.1 17.8 21.78" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-chart" viewBox="0 0 36 36"><path style="stroke-width:var(--sw,.6px)" d="M4.7 13.7L13.3 13.7M4.7 22.3L11.44 22.3M8 26L11.44 22.3M11.44 22.3L13.3 22.3M11.44 22.3L13.3 20.29M13.3 5.7L13.3 13.7M13.3 13.7L22.7 13.7M13.3 13.7L13.3 20.29M13.3 20.29L13.3 22.3M13.3 20.29L14.5 19 19.21 22.3M13.3 22.3L19.21 22.3M13.3 22.3L13.3 30.3M19.21 22.3L19.64 22.3M19.21 22.3L19.5 22.5 19.64 22.3M19.64 22.3L22.7 22.3M19.64 22.3L22.7 17.79M22.7 5.7L22.7 13.7M22.7 13.7L25.48 13.7M22.7 13.7L22.7 17.79M22.7 17.79L22.7 22.3M22.7 17.79L25.48 13.7M22.7 22.3L31.3 22.3M22.7 22.3L22.7 30.3M25.48 13.7L31.3 13.7M25.48 13.7L28 10M7 5L6.41 5.06 5.85 5.23 5.1 5.68 4.68 6.1 4.35 6.59 4.13 7.13 4.01 7.71 4 28 4.06 28.59 4.23 29.15 4.51 29.67 4.88 30.12 5.33 30.49 5.85 30.77 6.41 30.94 7 31 29 31 29.59 30.94 30.15 30.77 30.67 30.49 31.12 30.12 31.49 29.67 31.77 29.15 31.94 28.59 32 28 32 8 31.94 7.41 31.77 6.85 31.49 6.33 31.12 5.88 30.67 5.51 30.15 5.23 29.59 5.06 29 5Z" fill="none" stroke="#CCFF00" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-books" viewBox="0 0 36 36"><path style="stroke-width:var(--sw,.6px)" d="M6.5 10.5L20.5 10.5M7.5 25.5L23.5 25.5M9.5 18L22.5 18M5.44 8.01L4.99 8.12 4.71 8.27 4.47 8.47 4.27 8.71 4.12 8.99 4.03 9.29 4 9.6 4.03 13.71 4.19 14.15 4.36 14.42 4.71 14.73 5.14 14.93 5.6 15 26.4 15 26.86 14.93 27.29 14.73 27.53 14.53 27.73 14.29 27.93 13.86 28 13.4 27.97 9.29 27.81 8.85 27.53 8.47 27.29 8.27 26.86 8.07 26.4 8ZM6.44 23.01L5.99 23.12 5.71 23.27 5.47 23.47 5.27 23.71 5.12 23.99 5.03 24.29 5 24.6 5.03 28.71 5.19 29.15 5.47 29.53 5.85 29.81 6.29 29.97 6.6 30 29.56 29.99 29.86 29.93 30.15 29.81 30.53 29.53 30.81 29.15 30.97 28.71 31 28.4 30.97 24.29 30.81 23.85 30.53 23.47 30.15 23.19 29.71 23.03 29.4 23ZM8.44 15.51L7.99 15.62 7.71 15.77 7.47 15.97 7.27 16.21 7.12 16.49 7.03 16.79 7 17.1 7.03 21.21 7.19 21.65 7.47 22.03 7.71 22.23 8.14 22.43 8.6 22.5 28.4 22.5 28.86 22.43 29.29 22.23 29.53 22.03 29.73 21.79 29.93 21.36 30 20.9 29.97 16.79 29.81 16.35 29.53 15.97 29.29 15.77 28.86 15.57 28.4 15.5ZM24.4 9.2L27 9.2 27 13.8 24.4 13.8ZM26.4 16.7L29 16.7 29 21.3 26.4 21.3ZM27.4 24.2L30 24.2 30 28.8 27.4 28.8Z" fill="none" stroke="#00FFC6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 36 36"><path style="stroke-width:var(--sw,.6px)" d="M26.4 12L26.35 12.18 26.22 12.35 25.68 12.69 24.82 13 23.65 13.27 22.22 13.5 20.6 13.66 18.83 13.77 17 13.8 15.17 13.77 13.4 13.66 11.78 13.5 10.35 13.27 9.18 13 8.32 12.69 7.78 12.35 7.65 12.18 7.6 12M7.6 12L7 12 7 20.5 7.04 21.37 7.17 22.21 7.38 23.03 7.67 23.81 8.02 24.55 8.45 25.25 8.94 25.91 9.49 26.51 10.09 27.06 10.62 27.45M26.4 12L26.35 11.82 26.22 11.65 25.68 11.31 24.82 11 23.65 10.73 22.22 10.5 20.6 10.34 18.83 10.23 17 10.2 15.17 10.23 13.4 10.34 11.78 10.5 10.35 10.73 9.18 11 8.32 11.31 7.78 11.65 7.65 11.82 7.6 12M23.25 27.55L22.55 27.98 21.81 28.33 21.03 28.62 20.21 28.83 19.37 28.96 18.5 29 15.5 29 14.63 28.96 13.79 28.83 12.97 28.62 12.19 28.33 11.45 27.98 10.62 27.45M10.62 27.45L8.1 27.88 6.36 28.33 5.65 28.59 5.07 28.85 4.6 29.13 4.27 29.41 4.07 29.71 4 30 4.07 30.29 4.27 30.59 4.6 30.87 5.07 31.15 6.36 31.67 8.1 32.12 10.22 32.49 12.64 32.77 15.27 32.94 18 33 20.73 32.94 23.36 32.77 25.78 32.49 27.9 32.12 29.64 31.67 30.35 31.41 30.93 31.15 31.4 30.87 31.73 30.59 31.93 30.29 32 30 31.93 29.71 31.73 29.41 31.4 29.13 30.93 28.85 29.64 28.33 27.9 27.88 26.88 27.68 24.6 27.35 23.65 27.26 23.25 27.55M13 4.5L12.75 4.8 12.61 5.1 12.54 5.4 12.61 6 13.28 7.5 13.45 8.1 13.46 8.4 13.39 8.7 13.25 9 13 9.3M18 3.5L17.75 3.8 17.61 4.1 17.54 4.4 17.61 5 18.28 6.5 18.45 7.1 18.46 7.4 18.39 7.7 18.25 8 18 8.3M23 4.5L22.75 4.8 22.61 5.1 22.54 5.4 22.61 6 23.28 7.5 23.45 8.1 23.46 8.4 23.39 8.7 23.25 9 23 9.3M23.25 27.55L23.91 27.06 24.51 26.51 25.06 25.91 25.55 25.25 25.98 24.55 26.33 23.81 26.62 23.03 26.83 22.21 26.96 21.37 27 20.5 27 14.5M27 14.5L27 12 26.4 12M27 14.5L28.8 14.5 29.5 14.57 30.18 14.77 30.8 15.11 31.35 15.55 31.79 16.1 32.13 16.72 32.33 17.4 32.4 18.1 32.33 18.8 32.13 19.48 31.79 20.1 31.35 20.65 30.8 21.09 30.18 21.43 29.5 21.63 28.8 21.7 26.91 21.7" fill="none" stroke="#FF3B5C" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-cap" viewBox="0 0 36 36"><path style="stroke-width:var(--sw,.6px)" d="M24.92 17L18 20 11.08 17M11.08 17L10 17 10 23.5 10.04 23.91 10.16 24.3 10.36 24.69 10.63 25.05 11.37 25.73 12.35 26.33 13.54 26.81 14.89 27.18 15.63 27.32 17.19 27.48 18 27.5 18.81 27.48 20.37 27.32 21.11 27.18 22.46 26.81 23.65 26.33 24.63 25.73 25.37 25.05 25.64 24.69 25.84 24.3 25.96 23.91 26 23.5 26 17 24.92 17M26.44 16.34L33 13.5 18 7 3 13.5 11.08 17M19.23 13.91L26.44 16.34M19.23 13.91L19 14.32 18.61 14.65 18.13 14.79 17.62 14.74 17.18 14.5 16.85 14.11 16.71 13.63 16.76 13.12 17 12.68 17.39 12.35 17.87 12.21 18.38 12.26 18.82 12.5 19.15 12.89 19.29 13.37ZM24.92 17L26.44 16.34M26.44 16.34L27.5 16.7 27.5 23M27.5 23L27.01 23.04 26.67 23.23 26.42 23.53 26.3 23.9 26.32 27.2 26.47 27.56 26.67 27.77 26.92 27.92 27.2 28 27.9 27.98 28.26 27.83 28.58 27.47 28.7 27.1 28.7 24 28.66 23.71 28.47 23.37 28.26 23.17 27.9 23.02Z" fill="none" stroke="#7DF9FF" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+</defs>
+</svg>
+<section id="cover" class="cover" aria-label="Cover">
+<style>
+html.cover-on .site{display:none}
+html.cover-on body{overflow:hidden}
+.cover{display:none;position:fixed;inset:0;z-index:3;background:#000;color:#f2f1ee;overflow:hidden}
+html.cover-on .cover{display:block}
+.cover-video,.cover-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover-video{opacity:0;transition:opacity .8s ease}
+.cover.has-video .cover-video{opacity:1}
+.cover.has-video .cover-canvas{display:none}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.5));pointer-events:none}
+.cover-title{text-shadow:0 0 24px #000,0 0 8px #000}
+.covernav{position:absolute;z-index:2;top:22px;left:22px;display:flex;gap:4px}
+.covernav a{--sw:.8px;position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;color:#f2f1ee;text-decoration:none;--c-blog:#f2f1ee;--c-papers:#f2f1ee;--c-talks:#f2f1ee;--c-palettes:#f2f1ee}
+.covernav svg{width:26px;height:26px;transition:transform .18s ease}
+.covernav a:hover svg{transform:rotate(-12deg) scale(1.18)}
+.covernav span{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:12px;letter-spacing:.04em;opacity:0;transition:opacity .12s ease;white-space:nowrap}
+.covernav a:hover span,.covernav a:focus-visible span{opacity:1}
+.covernav a:focus-visible{outline:1px solid #f2f1ee;outline-offset:2px}
+.cover-title{position:absolute;z-index:2;left:0;right:0;bottom:12vh;text-align:center;padding:0 20px}
+.cover-title h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,9vw,120px);letter-spacing:-.02em;line-height:1;margin:0}
+.cover-title p.cover-bio{margin-top:10px;font-size:12.5px;letter-spacing:.06em;text-transform:none;opacity:.8;text-shadow:0 0 6px #000,0 0 12px #000,0 0 2px #000}
+@media (max-width:560px){.cover-bio .cover-sep{display:none}.cover-bio span.cb{display:block}}
+.cover-sep{opacity:.55;margin:0 .7em}
+.cover-title p{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin:18px 0 0}
+.cover-enter{display:inline-block;margin-top:26px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#f2f1ee;text-decoration:none;border:1px solid rgba(242,241,238,.6);border-radius:999px;padding:9px 20px}
+.cover-credit{position:absolute;z-index:2;right:18px;bottom:14px;font-family:var(--mono);font-size:12.5px;color:#f2f1ee;opacity:.5;text-decoration:none}
+.cover-credit:hover{opacity:.9;text-decoration:underline}
+.cover-enter:hover{background:rgba(242,241,238,.12)}
+@media (max-width:560px){.covernav{top:14px;left:10px;gap:0}.covernav a{width:40px;height:40px}.covernav svg{width:22px;height:22px}}
+</style>
+<!-- Background video: add your file to the artifact and set src, e.g. <video ... src="cover.mp4"> -->
+<video class="cover-video" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+<canvas class="cover-canvas" aria-hidden="true"></canvas>
+<nav class="covernav" aria-label="Pages"><a href="#blog" aria-label="Blog"><svg aria-hidden="true" focusable="false"><use href="#i-blog"/></svg><span>blog</span></a><a href="#papers" aria-label="Papers"><svg aria-hidden="true" focusable="false"><use href="#i-papers"/></svg><span>papers</span></a><a href="#talks" aria-label="Talks"><svg aria-hidden="true" focusable="false"><use href="#i-talks"/></svg><span>talks</span></a><a href="#palettes" aria-label="Palettes"><svg aria-hidden="true" focusable="false"><use href="#i-palettes"/></svg><span>palettes</span></a><a href="#about" aria-label="About"><svg aria-hidden="true" focusable="false"><use href="#i-about"/></svg><span>about</span></a></nav>
+<a class="cover-credit" href="https://www.sciencedirect.com/science/article/pii/S0022519324001644" target="_blank" rel="noopener" title="Hoetzlein, R. (2024). Flock2: A model for orientation-based social flocking. Journal of Theoretical Biology.">murmurations</a>
+<div class="cover-title"><h1>Jaime Cascante Vega</h1><p>climate &amp; health <span class="cover-sep">|</span> ecology &amp; evolution</p><p class="cover-bio"><span class="cb">Born 1997, Bogotá D.C., Colombia</span> <span class="cover-sep">·</span> <span class="cb">Currently in Brooklyn, NY, USA</span></p><a class="cover-enter" href="#blog">enter</a></div>
+</section>
+<div class="site">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:26px 0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;color:var(--ink);text-decoration:none}
+.mark{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.02em}
+.brand b{display:block;font-size:24px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.brand small{display:block;margin-top:3px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.emonav{display:flex;flex-wrap:wrap;gap:8px}
+.emo{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:46px;height:46px;padding:0 12px;border:0;border-radius:6px;background:none;text-decoration:none}
+.emo .g{display:block;flex:none;width:26px;height:26px;transition:transform .18s ease}
+.emo:hover .g{transform:rotate(-12deg) scale(1.18)}
+.emo .lbl{display:none;font-family:var(--mono);font-size:13px;color:var(--neon,#fff)}
+.emo::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:1px;background:var(--neon,var(--ink));opacity:0;transition:opacity .15s ease}
+.emo[aria-current="page"]::after{opacity:1}
+.emo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.emo[aria-current="page"] .lbl{display:inline}
+.emo .tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:5;padding:5px 8px;border-radius:4px;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:12px;line-height:1;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s ease}
+.emo:not([aria-current]):hover .tip,.emo:not([aria-current]):focus-visible .tip{opacity:1}
+.hic{--sw:1px;display:inline-block;width:1em;height:1em;vertical-align:-.14em;margin-right:.3em}
+.hic.end{margin:0 0 0 .25em}
+.emo.plain{color:var(--ink)}
+.themebtn{font:inherit;cursor:pointer;margin-left:6px}
+.themebtn::before{content:"";position:absolute;left:-7px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.hic.plain{color:var(--ink)}
+.ni{display:block;width:24px;height:24px;padding:2px;border-radius:6px;background:#0a0b0f}
+@media (max-width:560px){.top{padding-top:18px}.brand small{display:none}.emonav{gap:5px}.emo{min-width:40px;height:40px;padding:0 9px;gap:5px}.emo .g{width:22px;height:22px}.emo .lbl{font-size:12px}}
+@media (max-width:420px){.emo[aria-current="page"] .lbl{display:none}}
+</style>
+<header class="top">
+  <a class="brand" href="#cover"><span class="mark" aria-hidden="true">JC</span><span><b>Jaime Cascante Vega</b><small>notes on models, messy data and coffee</small></span></a>
+  <nav class="emonav" aria-label="Pages">
+    <a class="emo" href="#blog" aria-label="Blog" style="--neon:var(--c-blog,#D44C55)"><svg class="g" aria-hidden="true" focusable="false"><use href="#i-blog"/></svg><span class="lbl" aria-hidden="true">blog</span><span class="tip" aria-hidden="true">blog</span></a>
+    <a class="emo" href="#papers" aria-label="Papers" style="--neon:var(--c-papers,#387CBA)"><svg class="g" aria-hidden="true" focusable="false"><use href="#i-papers"/></svg><span class="lbl" aria-hidden="true">papers</span><span class="tip" aria-hidden="true">papers</span></a>
+    <a class="emo" href="#talks" aria-label="Talks" style="--neon:var(--c-talks,#3F8B77)"><svg class="g" aria-hidden="true" focusable="false"><use href="#i-talks"/></svg><span class="lbl" aria-hidden="true">talks</span><span class="tip" aria-hidden="true">talks</span></a>
+    <a class="emo" href="#palettes" aria-label="Palettes" style="--neon:var(--c-palettes,#C1892E)"><svg class="g" aria-hidden="true" focusable="false"><use href="#i-palettes"/></svg><span class="lbl" aria-hidden="true">palettes</span><span class="tip" aria-hidden="true">palettes</span></a>
+    <a class="emo plain" href="#about" aria-label="About" style="--neon:var(--ink)"><svg class="g" aria-hidden="true" focusable="false"><use href="#i-about"/></svg><span class="lbl" aria-hidden="true">about</span><span class="tip" aria-hidden="true">about</span></a>
+    <button type="button" class="emo plain themebtn" id="themebtn" aria-label="Switch to dark mode"><svg class="g" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span class="tip" aria-hidden="true">dark mode</span></button>
+  </nav>
+</header>
+
+<main>
+<section id="blog" class="view">
+<style>
+.home{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:56px;padding-top:40px}
+@media (max-width:920px){.home{grid-template-columns:minmax(0,1fr);gap:48px}}
+.intro h1{font-size:clamp(34px,5vw,48px);font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+.intro p{font-size:20px;line-height:1.55;margin:0;max-width:58ch}
+.intro .meta{margin-top:12px;font-size:12.5px}
+.feedhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-top:44px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.feedhead h2{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.filter{margin:0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.filter button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.year{display:flex;align-items:center;gap:12px;margin:36px 0 0;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted)}
+.year::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{padding:26px 0;border-top:1px solid var(--line)}
+.feed>.card:first-child,.year+.card{border-top:0}
+.year+.card{padding-top:14px}
+.card-a{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:24px;align-items:start;color:inherit;text-decoration:none}
+.thumb{order:2;border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden;aspect-ratio:320/220}
+.thumb svg,.figbox svg{display:block;width:100%;height:100%}
+.card h3{font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.18;margin:6px 0 8px}
+.card-a:hover h3{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.ex{margin:0;font-size:18px;line-height:1.5}
+.more{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--accent)}
+.card.lead .card-a{grid-template-columns:minmax(0,1fr);gap:16px}
+.card.lead .thumb{order:0;aspect-ratio:640/220}
+.card.lead h3{font-size:clamp(28px,4vw,38px);line-height:1.1}
+.card.lead .ex{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-family:var(--mono);font-size:12.5px;line-height:1.4;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.tag:hover{color:var(--accent);border-color:var(--accent)}
+.tag[aria-pressed="true"]{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.tag .n{margin-left:6px;opacity:.65}
+.side{display:grid;gap:20px;align-content:start}
+@media (max-width:920px){.side{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.box h4{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.box p{font-size:17px;line-height:1.5;margin:0 0 10px}
+.box p:last-child{margin-bottom:0}
+.box .tags{margin-top:0}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.who .mark{width:54px;height:54px;font-size:16px}
+.who b{display:block;font-size:19px;line-height:1.2}
+.who span{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.nowlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:17px;line-height:1.45}
+.nowlist li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.small,.box .small{font-family:var(--mono);font-size:13px}
+.f-ax{stroke:var(--muted);stroke-width:1}
+.f-ln{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.f-ln2{fill:none;stroke:var(--muted);stroke-width:1.5;opacity:.6}
+.f-dash{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 5}
+.f-bar{fill:var(--muted);opacity:.3}
+.f-bar.soft{opacity:.16}
+.f-box{fill:none;stroke:var(--muted);stroke-width:1.5}
+.f-dot{fill:var(--accent)}
+.f-tx{font-family:var(--mono);font-size:16px;fill:var(--muted)}
+.f-term{fill:var(--ink)}
+.f-termtx{font-family:var(--mono);fill:var(--bg)}
+.f-termtx.dim{opacity:.62}
+.f-slide{fill:var(--card);stroke:var(--muted);stroke-width:1.2}
+.f-big{font-family:var(--mono);font-weight:500;fill:var(--accent)}
+@media (max-width:560px){.home{padding-top:28px}.card-a{grid-template-columns:minmax(0,1fr) 96px;gap:14px}.card h3{font-size:21px}.ex{font-size:17px}.card.lead .ex{font-size:18px}}
+</style>
+<div class="home">
+  <div>
+    <div class="intro">
+      <h1>Hi, I'm Jaime.<svg class="hic end plain" aria-hidden="true" focusable="false"><use href="#i-about"/></svg></h1>
+      <p>I fit models to messy outbreak data at NYU. This is where I write up what I tried, what broke, and the occasional paper that was worth the time.</p>
+      <p class="meta">Sample posts and text. Replace with your own.</p>
+    </div>
+    <div class="feedhead"><h2>Latest posts</h2><p class="filter" id="filter" hidden></p></div>
+    <div class="feed" id="feed"></div>
+  </div>
+  <aside class="side" aria-label="Sidebar">
+    <div class="box">
+      <div class="who"><span class="mark" aria-hidden="true">JC</span><div><b>Jaime Cascante Vega</b><span>Biology PhD, NYU</span></div></div>
+      <p>Infectious disease modelling, climate and the occasional fit that refuses to converge.</p>
+      <p class="small"><a href="#about">more about me</a></p>
+    </div>
+    <div class="box">
+      <h4>Topics</h4>
+      <div class="tags" id="topics"></div>
+    </div>
+    <div class="box">
+      <h4>Now</h4>
+      <ul class="nowlist">
+        <li><svg class="ni" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Fitting seasonal models with climate covariates</span></li>
+        <li><svg class="ni" aria-hidden="true" focusable="false"><use href="#i-books"/></svg><span>Reading about population immunity</span></li>
+        <li><svg class="ni" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><span>Too much coffee, as usual</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Subscribe</h4>
+      <p>New posts about twice a month, when the fits behave.</p>
+      <p class="small"><a href="#blog">RSS feed</a> · jaime.cascante.vega@nyu.edu</p>
+    </div>
+  </aside>
+</div>
+</section>
+
+<section id="papers" class="view">
+<style>
+.narrow{max-width:760px}
+.page-head{padding:40px 0 24px;border-bottom:1px solid var(--line)}
+.page-head h1{font-size:clamp(34px,5vw,48px);font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.lede{font-size:20px;line-height:1.5;color:var(--muted);margin:0;max-width:60ch}
+.entries{list-style:none;margin:0;padding:0}
+.entry{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.entry .when{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:5px}
+.entry h3{font-size:22px;font-weight:600;letter-spacing:-.005em;line-height:1.25;margin-bottom:6px}
+.entry p{margin:0;font-size:17.5px;line-height:1.5}
+.entry .venue{color:var(--muted)}
+.sec{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:34px 0 0;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.sec span{font-weight:400;opacity:.7}
+.sec+.entries .entry:first-child{padding-top:18px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-family:var(--mono);font-size:12.5px;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:2px 9px}
+.pill:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:560px){.entry{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<div class="narrow">
+  <header class="page-head"><h1><svg class="hic" aria-hidden="true" focusable="false"><use href="#i-papers"/></svg>Papers</h1><p class="lede">Peer-reviewed work and preprints, split into papers I led and papers I helped with, newest first. The complete list is on <a href="https://scholar.google.com/citations?user=KUnWYyMAAAAJ&amp;hl=es" target="_blank" rel="noopener">Google Scholar</a>.</p></header>
+  <h2 class="sec">First-author papers <span>(5)</span></h2>
+  <ol class="entries">
+    <li class="entry"><span class="when">2026</span><div><h3>Understanding how mobility and spatial disparities shape COVID-19 transmission under rotational and localized lockdowns</h3><p>Mauricio Santos-Vega, <b>Jaime Cascante Vega</b>, Felipe Aramburo Jaramillo, Catalina González-Uribe, Juan Manuel Cordovez</p><p class="venue"><em>Scientific Reports</em></p><div class="pills"><a class="pill" href="https://doi.org/10.1038/s41598-026-46616-5" target="_blank" rel="noopener">doi</a></div></div></li>
+    <li class="entry"><span class="when">2025</span><div><h3>Estimating nosocomial transmission of micro-organisms in hospital settings using patient records and culture data</h3><p><b>Jaime Cascante Vega</b>, Rami Yaari, Tal Robin, Lingsheng Wen, Jason E. Zucker, Anne-Catrin Uhlemann, Sen Pei, Jeffrey L. Shaman</p><p class="venue"><em>Epidemics</em></p><div class="pills"><a class="pill" href="https://doi.org/10.1016/j.epidem.2025.100817" target="_blank" rel="noopener">doi</a></div></div></li>
+    <li class="entry"><span class="when">2023</span><div><h3>Inference of transmission dynamics and retrospective forecast of invasive meningococcal disease</h3><p><b>Jaime Cascante Vega</b>, Marta Galanti, Katharina Schley, Sen Pei, Jeffrey L. Shaman</p><p class="venue"><em>PLOS Computational Biology</em></p><div class="pills"><a class="pill" href="https://doi.org/10.1371/journal.pcbi.1011564" target="_blank" rel="noopener">doi</a></div></div></li>
+    <li class="entry"><span class="when">2022</span><div><h3>Estimating and forecasting the burden and spread of Colombia&#x27;s SARS-CoV-2 first wave</h3><p><b>Jaime Cascante Vega</b>, Juan Manuel Cordovez, Mauricio Santos-Vega</p><p class="venue"><em>Scientific Reports</em></p><div class="pills"><a class="pill" href="https://doi.org/10.1038/s41598-022-15514-x" target="_blank" rel="noopener">doi</a></div></div></li>
+    <li class="entry"><span class="when">2022</span><div><h3>How disease risk awareness modulates transmission: coupling infectious disease models with behavioural dynamics</h3><p><b>Jaime Cascante Vega</b>, Samuel Torres-Florez, Juan Manuel Cordovez, Mauricio Santos-Vega</p><p class="venue"><em>Royal Society Open Science</em></p><div class="pills"><a class="pill" href="https://doi.org/10.1098/rsos.210803" target="_blank" rel="noopener">doi</a></div></div></li>
+  </ol>
+  <h2 class="sec">Other papers <span>(3)</span></h2>
+  <ol class="entries">
+    <li class="entry"><span class="when">2024</span><div><h3>System identifiability in a time-evolving agent-based model</h3><p>Tal Robin, <b>Jaime Cascante Vega</b>, Jeffrey L. Shaman, Sen Pei</p><p class="venue"><em>PLOS ONE</em></p><div class="pills"><a class="pill" href="https://doi.org/10.1371/journal.pone.0290821" target="_blank" rel="noopener">doi</a></div></div></li>
+    <li class="entry"><span class="when">2023</span><div><h3>Challenges in forecasting antimicrobial resistance</h3><p>Sen Pei, Seth Blumberg, <b>Jaime Cascante Vega</b>, Tal Robin, Yue Zhang, Richard J. Medford, Bijaya Adhikari, Jeffrey L. Shaman, CDC MIND-Healthcare Program</p><p class="venue"><em>Emerging Infectious Diseases</em></p><div class="pills"><a class="pill" href="https://doi.org/10.3201/eid2904.221552" target="_blank" rel="noopener">doi</a></div></div></li>
+    <li class="entry"><span class="when">2022</span><div><h3>Contact tracing reveals community transmission of COVID-19 in New York City</h3><p>Sen Pei, Sasikiran Kandula, <b>Jaime Cascante Vega</b>, Wan Yang, Steffen Foerster, Corinne N. Thompson, Jennifer Baumgartner, Shama Desai Ahuja, Kathleen Blaney, Jay K. Varma, Theodore G. Long, Jeffrey L. Shaman</p><p class="venue"><em>Nature Communications</em></p><div class="pills"><a class="pill" href="https://doi.org/10.1038/s41467-022-34130-x" target="_blank" rel="noopener">doi</a></div></div></li>
+  </ol>
+</div>
+</section>
+
+<section id="talks" class="view">
+<div class="narrow">
+  <header class="page-head"><h1><svg class="hic" aria-hidden="true" focusable="false"><use href="#i-talks"/></svg>Talks</h1><p class="lede">Seminars, conference talks and the slides that survived them. Sample entries.</p></header>
+  <ol class="entries">
+    <li class="entry"><span class="when">12 Oct 2026</span><div><h3>Climate signals in dengue surveillance data</h3><p>Invited talk</p><p class="venue">Conference on Epidemic Modelling, City</p><div class="pills"><a class="pill" href="#talks">slides</a><a class="pill" href="#talks">video</a><a class="pill" href="#post-first-talk">blog post</a></div></div></li>
+    <li class="entry"><span class="when">3 Apr 2026</span><div><h3>Fitting seasonal models without losing your weekend</h3><p>Departmental seminar</p><p class="venue">New York University</p><div class="pills"><a class="pill" href="#talks">slides</a><a class="pill" href="#post-boring-mode">blog post</a></div></div></li>
+    <li class="entry"><span class="when">20 Jun 2025</span><div><h3>Waning immunity and recurrent outbreaks</h3><p>Contributed talk</p><p class="venue">Annual Meeting, City</p><div class="pills"><a class="pill" href="#talks">slides</a><a class="pill" href="#talks">abstract</a></div></div></li>
+  </ol>
+</div>
+</section>
+
+<section id="palettes" class="view">
+<style>
+.pals{display:grid;gap:22px;padding-top:28px}
+.pal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.pal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:8px}
+.pal h2{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.kind{margin-left:4px;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:0;color:var(--muted);white-space:nowrap}
+.pal-note{font-size:17px;line-height:1.5;margin:0 0 16px;max-width:62ch}
+.copyrow{display:flex;flex-wrap:wrap;gap:6px}
+button.pill{cursor:pointer;line-height:1.5}
+.pill.ok,.hex.ok{color:var(--accent);border-color:var(--accent)}
+.strip{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.sw{display:grid;gap:6px;min-width:0;padding:0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.chip{display:block;height:64px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .12s ease}
+.sw:hover .chip{transform:translateY(-3px)}
+.hex,.nm{display:block;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hex{font-size:12px;line-height:1.3}
+.nm{font-size:11px;line-height:1.3;color:var(--muted);margin-top:-4px}
+.preview{margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.preview svg{display:block;width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:120px;border:1.5px dashed var(--line);border-radius:10px;padding:18px;text-align:center;cursor:pointer;color:var(--muted);transition:border-color .15s ease,background .15s ease}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--tint)}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop b{color:var(--ink)}
+.ip-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ip-controls input[type=range]{width:160px;accent-color:var(--accent)}
+.ip-controls output{min-width:2ch;color:var(--ink)}
+.ip-space{display:inline-flex;align-items:center;gap:6px}
+.ip-space .pill[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.ip-out{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.ip-out img{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:var(--bg)}
+.ip-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:12px}
+.ip-bar span{display:block;height:100%}
+@media (max-width:560px){.ip-out{grid-template-columns:1fr}.ip-out img{max-height:180px}}
+@media (max-width:560px){.pal{padding:16px}.strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.chip{height:50px}}
+</style>
+<div class="narrow">
+  <header class="page-head"><h1><svg class="hic" aria-hidden="true" focusable="false"><use href="#i-palettes"/></svg>Palettes</h1><p class="lede">Colors I reach for in figures and slides, and a tool to pull a palette out of any picture. Tap a swatch to copy its code, or copy a whole palette for Python or R. A sample set, swap in your own.</p></header>
+  <div class="pals">
+  <article class="pal pick-pal" id="imgpal">
+    <div class="pal-top"><h2>From a picture <span class="kind" id="ip-kind">extract</span></h2>
+      <div class="copyrow" id="ip-copy" hidden><button type="button" class="pill" data-ipfmt="hex">copy all</button><button type="button" class="pill" data-ipfmt="py">Python</button><button type="button" class="pill" data-ipfmt="r">R</button></div></div>
+    <p class="pal-note">Drop in a photo, a painting or a figure and get its main colours back, biggest share first. The picture is read in your browser and never leaves it.</p>
+    <label class="drop" id="ip-drop"><input type="file" id="ip-file" accept="image/*"><span class="drop-in"><b>Choose a picture</b> or drop it here</span></label>
+    <div class="ip-controls"><label for="ip-k">Colours</label><input type="range" id="ip-k" min="3" max="10" value="6"><output id="ip-kv" for="ip-k">6</output>
+      <button type="button" class="pill" id="ip-sort" aria-pressed="false">sort by lightness</button>
+      <span class="ip-space" role="group" aria-label="Colour space for k-means">k-means in <button type="button" class="pill" data-space="lab" aria-pressed="true">CIELAB</button><button type="button" class="pill" data-space="rgb" aria-pressed="false">RGB</button></span></div>
+    <div class="ip-out" id="ip-out" hidden><img id="ip-img" alt="The picture you chose"><div><div class="strip" id="ip-strip"></div><div class="ip-bar" id="ip-bar" aria-hidden="true"></div></div></div>
+  </article>
+  <div class="pals" id="pals" style="padding-top:0"></div></div>
+  <p class="sr" id="palstatus" aria-live="polite"></p>
+</div>
+</section>
+
+
+<section id="about" class="view">
+<style>
+.about-head{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.about-head .mark{width:96px;height:96px;font-size:26px}
+.prose{max-width:680px;padding-top:28px}
+.prose p{margin:0 0 18px}
+.prose h2{font-size:26px;font-weight:600;letter-spacing:-.01em;margin:40px 0 12px}
+.prose .stamp{margin:-4px 0 14px}
+.bio-facts{display:grid;gap:2px;margin:12px 0 0;font-family:var(--mono);font-size:13.5px;color:var(--muted)}
+.linkrow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pill.xl{display:inline-flex;align-items:center;gap:5px}
+.pill.xl svg{width:13px;height:13px}
+</style>
+<div class="narrow">
+  <header class="page-head about-head"><span class="mark" role="img" aria-label="Photo placeholder">JC</span><div><h1>About</h1><p class="lede">Biology PhD student at New York University, in Mercedes Pascual's group.</p><p class="bio-facts"><span>Born 1997, Bogotá D.C., Colombia</span><span>Currently in Brooklyn, NY, USA</span></p></div></header>
+  <div class="prose">
+    <p>I'm an epidemiologist who spends most days fitting models to messy data and the rest of them explaining why the fit is not as good as it looks.</p>
+    <p>I work on how climate and population immunity shape outbreaks, mostly with mechanistic transmission models and a lot of plotting. I'm doing my PhD in Biology at New York University, in Mercedes Pascual's group, where I have learned that most of research is waiting for a job to finish.</p>
+    <p>This blog is for people who are curious, not for reviewers. If something here is wrong, please tell me. Being corrected by email is much cheaper than being corrected in print.</p>
+    <h2>Now</h2>
+    <p class="meta stamp">updated 4 Dec 2026</p>
+    <ul class="nowlist">
+      <li><svg class="ni" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Fitting seasonal transmission models with climate covariates.</span></li>
+      <li><svg class="ni" aria-hidden="true" focusable="false"><use href="#i-books"/></svg><span>A stack of papers on population immunity, plus one novel that is not about science.</span></li>
+      <li><svg class="ni" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg><span>Teaching Mathematical Epidemiology, Fall 2026.</span></li>
+      <li><svg class="ni" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><span>Too much coffee, as usual.</span></li>
+    </ul>
+    <h2>Elsewhere</h2>
+    <ul class="linkrow">
+      <li><a class="pill xl" href="https://scholar.google.com/citations?user=KUnWYyMAAAAJ&amp;hl=es" target="_blank" rel="noopener">Google Scholar<svg aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a></li>
+      <li><a class="pill xl" href="https://github.com/ChaosDonkey06?tab=repositories" target="_blank" rel="noopener">GitHub<svg aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a></li>
+      <li><a class="pill xl" href="https://orcid.org/0000-0002-3958-6665" target="_blank" rel="noopener">ORCID<svg aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a></li>
+      <li><a class="pill xl" href="https://x.com/JaimeCascante09" target="_blank" rel="noopener">X / Twitter<svg aria-hidden="true" focusable="false"><use href="#i-ext"/></svg></a></li>
+      <li><a class="pill" href="#about">CV (PDF)</a></li>
+      <li><a class="pill" href="#about">RSS</a></li>
+    </ul>
+    <p class="meta" style="margin-top:14px">Email: jaime.cascante.vega@nyu.edu</p>
+    <h2>Colophon</h2>
+    <p>Set in Newsreader and IBM Plex. The icons are my drawings reduced to their edges, the lines where one color meets the next. No cookies, no trackers, no framework. Leave the page alone for a few seconds and the lights go out.</p>
+  </div>
+</div>
+</section>
+
+<style>
+.post{max-width:700px;margin:0 auto;padding-top:30px}
+.back{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--accent)}
+.post-head{margin:16px 0 30px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.post-head h1{font-size:clamp(34px,5.5vw,52px);font-weight:600;letter-spacing:-.022em;line-height:1.06;margin:10px 0 14px}
+.dek{font-size:22px;line-height:1.4;font-style:italic;color:var(--muted);margin:0 0 20px}
+.byline{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--sans);font-size:15px;font-weight:500}
+.byline .mark{width:30px;height:30px;font-size:11px}
+.body{font-size:20px;line-height:1.62}
+.body p{margin:0 0 20px}
+.body h2{font-size:27px;font-weight:600;letter-spacing:-.01em;margin:40px 0 12px}
+.body ul,.body ol{margin:0 0 22px;padding-left:1.3em}
+.body li{margin:6px 0}
+.body blockquote{margin:32px 0;padding:2px 0 2px 22px;border-left:3px solid var(--accent);font-size:25px;line-height:1.35;font-style:italic}
+.body pre{margin:0 0 22px;padding:14px 16px;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:14px;line-height:1.65}
+.body code{font-family:var(--mono);font-size:.8em;background:var(--tint);border-radius:4px;padding:1px 5px}
+.body pre code{font-size:inherit;background:none;padding:0}
+.fig{margin:32px 0}
+.figbox{border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden;aspect-ratio:640/280}
+.fig figcaption{margin-top:10px;font-family:var(--mono);font-size:13px;line-height:1.55;color:var(--muted)}
+.post-foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:20px}
+.post-foot .tags{margin-top:0}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pn a{display:block;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.35}
+.pn a:hover{border-color:var(--accent)}
+.pn small{display:block;margin-bottom:4px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pn .nx{grid-column:2;text-align:right}
+@media (max-width:560px){.body{font-size:18.5px}.dek{font-size:20px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto}.body blockquote{font-size:22px}}
+</style>
+
+<article id="post-dengue-assumptions" class="view post" data-date="2026-11-28" data-tags="modelling climate" data-fig="seasonal">
+  <a class="back" href="#blog">← all posts</a>
+  <header class="post-head">
+    <p class="meta"><time datetime="2026-11-28">28 Nov 2026</time><span class="rt"></span> · sample post</p>
+    <h1>What a dengue model taught me about my own assumptions</h1>
+    <p class="dek">I expected rainfall to matter most. The data had other plans.</p>
+    <p class="byline"><span class="mark" aria-hidden="true">JC</span>Jaime Cascante Vega</p>
+  </header>
+  <div class="body">
+    <p>Every model starts with a hunch. Mine was that rainfall drives dengue: more rain, more standing water, more mosquitoes, more cases. It is the story in half the papers I read during my PhD, and it is a good story. It just was not the one my data wanted to tell.</p>
+    <p>The first fits looked fine until I plotted the residuals by month. Every year the model ran late, peaking six to eight weeks after the real epidemic. Adding longer rainfall lags made it worse.</p>
+    <figure class="fig"><div class="figbox" data-fig="seasonal"></div><figcaption><b>Fig. 1.</b> Sample data: monthly rainfall (bars) and reported cases (line) over three seasons. The peaks line up less neatly than the story suggests.</figcaption></figure>
+    <h2>The covariate I almost dropped</h2>
+    <p>Temperature was in the model from the start, mostly out of habit. When I finally gave it a fair test, it carried most of the seasonal signal on its own. Rainfall still mattered, as a modifier rather than the engine.</p>
+    <blockquote>The model was right about the data. I was wrong about the model.</blockquote>
+    <p>Three things I now do before trusting a seasonal fit:</p>
+    <ul>
+      <li>Plot residuals by month, not just over time.</li>
+      <li>Fit each climate covariate alone before combining them.</li>
+      <li>Write down what I expect to see before I run anything.</li>
+    </ul>
+    <p>The last one is the cheapest and the most humbling. Next time: what happens when a climate cycle like ENSO goes on top.</p>
+  </div>
+  <footer class="post-foot"><div class="tags"></div><nav class="pn" aria-label="More posts"></nav><p class="meta">Reply by email: jaime.cascante.vega@nyu.edu</p></footer>
+</article>
+
+<article id="post-waning-immunity" class="view post" data-date="2026-11-14" data-tags="reading immunity" data-fig="decay">
+  <a class="back" href="#blog">← all posts</a>
+  <header class="post-head">
+    <p class="meta"><time datetime="2026-11-14">14 Nov 2026</time><span class="rt"></span> · sample post</p>
+    <h1>Notes from a week of reading about waning immunity</h1>
+    <p class="dek">Five papers, three disagreements and one figure I stuck on my wall.</p>
+    <p class="byline"><span class="mark" aria-hidden="true">JC</span>Jaime Cascante Vega</p>
+  </header>
+  <div class="body">
+    <p>I set aside a week to read properly about waning immunity, with no code and no meetings. Here is what stuck.</p>
+    <h2>What seems settled</h2>
+    <p>Protection after infection fades, and it fades faster for some outcomes than for others. Protection against severe disease tends to last longer than protection against any infection at all.</p>
+    <figure class="fig"><div class="figbox" data-fig="decay"></div><figcaption><b>Fig. 1.</b> Illustration only: the same decay shape with four waning rates. Small changes in the rate move the timing of the next outbreak a lot.</figcaption></figure>
+    <h2>What I am still arguing about with myself</h2>
+    <ul>
+      <li>Whether exponential waning is a convenience or a description.</li>
+      <li>How much of the apparent waning is really new variants.</li>
+      <li>What a single "immune" compartment hides.</li>
+    </ul>
+    <p>The figure on my wall is the simplest one: a few decay curves and a dotted line where protection stops counting. It reminds me that one parameter can quietly decide how a whole model behaves.</p>
+  </div>
+  <footer class="post-foot"><div class="tags"></div><nav class="pn" aria-label="More posts"></nav><p class="meta">Reply by email: jaime.cascante.vega@nyu.edu</p></footer>
+</article>
+
+<article id="post-boring-mode" class="view post" data-date="2026-10-30" data-tags="code workflow" data-fig="terminal">
+  <a class="back" href="#blog">← all posts</a>
+  <header class="post-head">
+    <p class="meta"><time datetime="2026-10-30">30 Oct 2026</time><span class="rt"></span> · sample post</p>
+    <h1>Why my fitting code now has a boring mode</h1>
+    <p class="dek">One flag, a tiny slice of the data, and far fewer jobs that die at 3 a.m.</p>
+    <p class="byline"><span class="mark" aria-hidden="true">JC</span>Jaime Cascante Vega</p>
+  </header>
+  <div class="body">
+    <p>Long fits fail late. The error is always in the last step, the one that saves the results, and it always arrives after you have gone to bed.</p>
+    <p>So every fitting script I write now takes a <code>--boring</code> flag. It runs the whole pipeline on a tiny slice of the data with a handful of iterations, start to finish, in a few seconds.</p>
+<pre><code>$ python fit.py --boring
+subset: 2 of 52 weeks, 200 iterations
+saved results/test_run.csv
+done in 4.1 s</code></pre>
+    <p>If boring mode passes, the real run is allowed to start. If it fails, I have lost four seconds instead of a night.</p>
+    <h2>What boring mode checks</h2>
+    <ul>
+      <li>That the data loads and has the columns I think it has.</li>
+      <li>That every output folder exists and can be written to.</li>
+      <li>That the plots render, because a broken plot at the end is still a broken run.</li>
+    </ul>
+    <p>It is the least interesting code I have written this year, and the most useful.</p>
+  </div>
+  <footer class="post-foot"><div class="tags"></div><nav class="pn" aria-label="More posts"></nav><p class="meta">Reply by email: jaime.cascante.vega@nyu.edu</p></footer>
+</article>
+
+<article id="post-first-talk" class="view post" data-date="2026-10-12" data-tags="talks career" data-fig="slides">
+  <a class="back" href="#blog">← all posts</a>
+  <header class="post-head">
+    <p class="meta"><time datetime="2026-10-12">12 Oct 2026</time><span class="rt"></span> · sample post</p>
+    <h1>Giving my first invited talk, and what I would cut</h1>
+    <p class="dek">Forty slides was too many. The one joke landed.</p>
+    <p class="byline"><span class="mark" aria-hidden="true">JC</span>Jaime Cascante Vega</p>
+  </header>
+  <div class="body">
+    <p>I was given twenty-five minutes and brought forty slides. You can see where this is going.</p>
+    <h2>What I would cut</h2>
+    <ol>
+      <li>The literature review. The audience wrote half of it.</li>
+      <li>Every equation that was not used later in the talk.</li>
+      <li>The second robustness check. Nobody asks about the second one.</li>
+    </ol>
+    <h2>What I would keep</h2>
+    <p>One clear figure per idea, a slide that says what I want people to remember, and the joke. The joke was about reviewer two, and it got the biggest laugh of the session.</p>
+    <blockquote>Twenty-two slides would have been plenty.</blockquote>
+    <p>If you are preparing a first talk, practise it out loud with a timer. The talk in your head is always shorter than the one you give.</p>
+  </div>
+  <footer class="post-foot"><div class="tags"></div><nav class="pn" aria-label="More posts"></nav><p class="meta">Reply by email: jaime.cascante.vega@nyu.edu</p></footer>
+</article>
+
+<article id="post-likelihood-surface" class="view post" data-date="2025-07-19" data-tags="modelling methods" data-fig="contour">
+  <a class="back" href="#blog">← all posts</a>
+  <header class="post-head">
+    <p class="meta"><time datetime="2025-07-19">19 Jul 2025</time><span class="rt"></span> · sample post</p>
+    <h1>A field guide to staring at a likelihood surface</h1>
+    <p class="dek">What the shape of a fit tells you before the numbers do.</p>
+    <p class="byline"><span class="mark" aria-hidden="true">JC</span>Jaime Cascante Vega</p>
+  </header>
+  <div class="body">
+    <p>Before I trust a maximum likelihood estimate, I look at the surface around it. It takes a minute and catches most of my mistakes.</p>
+    <figure class="fig"><div class="figbox" data-fig="contour"></div><figcaption><b>Fig. 1.</b> Illustration only: contours of a log likelihood for two parameters. A long, tilted ridge means the data cannot tell them apart.</figcaption></figure>
+    <h2>Three shapes and what they mean</h2>
+    <ul>
+      <li><b>A round bowl.</b> The parameters are well identified. Enjoy it, it is rare.</li>
+      <li><b>A long ridge.</b> Two parameters trade off against each other. Fix one, or find data that separates them.</li>
+      <li><b>Several peaks.</b> Your optimiser found one of them. Start it from many places before you believe any.</li>
+    </ul>
+    <p>None of this needs fancy tools. A grid of values and a contour plot are enough.</p>
+  </div>
+  <footer class="post-foot"><div class="tags"></div><nav class="pn" aria-label="More posts"></nav><p class="meta">Reply by email: jaime.cascante.vega@nyu.edu</p></footer>
+</article>
+
+<article id="post-first-year" class="view post" data-date="2025-03-02" data-tags="career" data-fig="checklist">
+  <a class="back" href="#blog">← all posts</a>
+  <header class="post-head">
+    <p class="meta"><time datetime="2025-03-02">2 Mar 2025</time><span class="rt"></span> · sample post</p>
+    <h1>Things I wish I had known in the first year of my PhD</h1>
+    <p class="dek">A short list for my past self, who would not have listened.</p>
+    <p class="byline"><span class="mark" aria-hidden="true">JC</span>Jaime Cascante Vega</p>
+  </header>
+  <div class="body">
+    <ul>
+      <li>Version control everything, including the paper.</li>
+      <li>Keep a lab notebook, even a messy text file. Future you forgets everything.</li>
+      <li>Ask the silly question in the seminar. Three other people wanted to.</li>
+      <li>Rest is part of the work, not a reward for finishing it.</li>
+      <li>Your first model will be wrong. Fit it anyway.</li>
+    </ul>
+    <p>I would add one more, from the other side of the PhD: the people you share an office with matter more than the project. Pick them well if you can.</p>
+  </div>
+  <footer class="post-foot"><div class="tags"></div><nav class="pn" aria-label="More posts"></nav><p class="meta">Reply by email: jaime.cascante.vega@nyu.edu</p></footer>
+</article>
+</main>
+
+<style>
+.foot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--muted)}
+</style>
+<footer class="foot"><span>© 2026 Jaime Cascante Vega · built without a framework</span><span>Peer review status: pending. Conflicts of interest: none declared, except coffee.</span></footer>
+</div>
+
+<script>
+/* Blog: the <article class="post"> elements are the source. The feed, topics, reading times, figures and older/newer links are built from them. */
+(function(){
+  var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+  function fmt(iso){var p=iso.split("-");return (+p[2])+" "+MONTHS[+p[1]-1]+" "+p[0]}
+  function f1(n){return n.toFixed(1)}
+  function pts(a){return a.map(function(q){return f1(q[0])+","+f1(q[1])}).join(" ")}
+  function rng(seed){var s=seed;return function(){s=s*16807%2147483647;return (s-1)/2147483646}}
+
+  /* small drawings that stand in for each post's picture */
+  var FIG={
+    seasonal:function(w,h,lab){
+      var r=rng(42),p=16,y0=h-20,top=lab?46:18,ph=y0-top,n=36,bw=(w-2*p)/n,amp=[0.75,1,0.6],o="",line=[];
+      for(var i=0;i<n;i++){
+        var rain=Math.min(1,Math.max(0.06,0.5+0.42*Math.sin(2*Math.PI*(i-2)/12)+0.2*(r()-0.5))),bh=rain*ph*0.5;
+        o+='<rect class="f-bar" x="'+f1(p+i*bw+1.5)+'" y="'+f1(y0-bh)+'" width="'+f1(Math.max(1,bw-3))+'" height="'+f1(bh)+'"/>';
+        var c=0.06+0.86*Math.pow(Math.max(0,Math.sin(2*Math.PI*(i-5)/12)),1.8)*amp[Math.floor(i/12)]+0.05*r();
+        line.push([p+i*bw+bw/2,y0-c*ph]);
+      }
+      o+='<line class="f-ax" x1="'+p+'" y1="'+y0+'" x2="'+(w-p)+'" y2="'+y0+'"/><polyline class="f-ln" points="'+pts(line)+'"/>';
+      return [o,"cases ~ rain(t−2) + temp(t)"];
+    },
+    decay:function(w,h,lab){
+      var x0=18,x1=w-18,y0=h-20,top=lab?46:18,ph=y0-top,thr=f1(y0-0.3*ph),o="";
+      o+='<line class="f-ax" x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'"/><line class="f-ax" x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'"/>';
+      o+='<line class="f-dash" x1="'+x0+'" y1="'+thr+'" x2="'+x1+'" y2="'+thr+'"/>';
+      [0.7,1.2,2,3.4].forEach(function(k,j){
+        var a=[];for(var i=0;i<=48;i++){var t=i/48;a.push([x0+t*(x1-x0),y0-Math.exp(-k*t*2.2)*ph])}
+        o+='<polyline class="'+(j===1?"f-ln":"f-ln2")+'" points="'+pts(a)+'"/>';
+      });
+      return [o,"protection(t) = e^(−wt)"];
+    },
+    terminal:function(w,h){
+      var lines=[["$ python fit.py --boring",0],["subset: 2 of 52 weeks",1],["200 iterations",1],["done in 4.1 s ✓",1],["$ python fit.py",0],["estimated: 9 h 12 min",1]];
+      var fs=Math.floor(Math.min(h/10.5,w/(26*0.62))),lh=fs*1.45,y=Math.round(fs*1.8),o='<rect class="f-term" x="0" y="0" width="'+w+'" height="'+h+'"/>';
+      lines.forEach(function(l,i){o+='<text class="f-termtx'+(l[1]?" dim":"")+'" x="'+f1(fs*(l[1]?2.2:1))+'" y="'+f1(y+i*lh)+'" font-size="'+fs+'">'+esc(l[0])+'</text>'});
+      return [o,""];
+    },
+    slides:function(w,h,lab){
+      var bx=w*0.07,by=lab?54:h*0.16,sw=Math.min(w*0.42,(h-by-h*0.225)/0.5625),sh=sw*0.5625,o="",fs=Math.round(Math.min(h*0.17,w*0.075));
+      for(var i=3;i>=0;i--)o+='<rect class="f-slide" x="'+f1(bx+i*w*0.035)+'" y="'+f1(by+i*h*0.055)+'" width="'+f1(sw)+'" height="'+f1(sh)+'" rx="4"/>';
+      o+='<rect class="f-bar" x="'+f1(bx+sw*0.08)+'" y="'+f1(by+sh*0.14)+'" width="'+f1(sw*0.6)+'" height="'+f1(sh*0.11)+'" rx="2"/>';
+      for(var j=0;j<3;j++)o+='<rect class="f-bar soft" x="'+f1(bx+sw*0.08)+'" y="'+f1(by+sh*(0.4+j*0.16))+'" width="'+f1(sw*(0.74-j*0.14))+'" height="'+f1(sh*0.06)+'" rx="2"/>';
+      o+='<text class="f-big" x="'+f1(w*0.93)+'" y="'+f1(by+sh*0.75)+'" text-anchor="end" font-size="'+fs+'">40→22</text>';
+      return [o,"slides, before → after"];
+    },
+    contour:function(w,h,lab){
+      var cx=w*0.58,cy=lab?h*0.6:h*0.52,kx=lab?0.062:0.075,ky=lab?0.062:0.07,o="",rot=' transform="rotate(-24 '+f1(cx)+' '+f1(cy)+')"';
+      for(var k=5;k>=1;k--)o+='<ellipse class="'+(k===1?"f-ln":"f-ln2")+'" cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+f1(k*w*kx)+'" ry="'+f1(k*h*ky)+'"'+rot+'/>';
+      var sx=w*0.14,sy=h*0.84,d=Math.max(5,w*0.012);
+      o+='<path class="f-dash" fill="none" d="M'+f1(sx)+' '+f1(sy)+' Q'+f1(w*0.3)+' '+f1(h*0.42)+' '+f1(cx-7)+' '+f1(cy+3)+'"/>';
+      o+='<path class="f-ln2" d="M'+f1(sx-d)+' '+f1(sy-d)+' L'+f1(sx+d)+' '+f1(sy+d)+' M'+f1(sx+d)+' '+f1(sy-d)+' L'+f1(sx-d)+' '+f1(sy+d)+'"/>';
+      o+='<circle class="f-dot" cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(Math.max(4,w*0.008))+'"/>';
+      return [o,"log L(β, γ)"];
+    },
+    checklist:function(w,h,lab){
+      var p=w*0.1,top=lab?56:h*0.15,rows=5,gap=(h-top-h*0.08)/rows,s=Math.min(gap*0.56,24),o="",done=[1,1,0,1,0],wid=[0.5,0.38,0.56,0.32,0.46];
+      for(var i=0;i<rows;i++){
+        var y=top+i*gap;
+        o+='<rect class="f-box" x="'+f1(p)+'" y="'+f1(y)+'" width="'+f1(s)+'" height="'+f1(s)+'" rx="3"/>';
+        if(done[i])o+='<polyline class="f-ln" points="'+pts([[p+s*0.2,y+s*0.55],[p+s*0.42,y+s*0.78],[p+s*0.82,y+s*0.24]])+'"/>';
+        o+='<rect class="f-bar'+(done[i]?" soft":"")+'" x="'+f1(p+s+14)+'" y="'+f1(y+s*0.3)+'" width="'+f1(w*wid[i])+'" height="'+f1(s*0.4)+'" rx="2"/>';
+      }
+      return [o,"todo.txt"];
+    }
+  };
+  function svg(kind,w,h,lab){
+    var f=FIG[kind];if(!f)return "";
+    var r=f(w,h,lab);
+    return '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true" focusable="false">'+r[0]+(lab&&r[1]?'<text class="f-tx" x="16" y="28">'+esc(r[1])+'</text>':"")+'</svg>';
+  }
+
+  var posts=[].slice.call(document.querySelectorAll("article.post")).map(function(a){
+    var words=(a.querySelector(".body").textContent.match(/\S+/g)||[]).length,mins=Math.max(1,Math.ceil(words/200)),rt=a.querySelector(".rt");
+    if(rt)rt.textContent=" · "+mins+" min read";
+    return {id:a.id,el:a,date:a.getAttribute("data-date"),fig:a.getAttribute("data-fig"),tags:(a.getAttribute("data-tags")||"").split(/\s+/).filter(Boolean),title:a.querySelector("h1").textContent,dek:a.querySelector(".dek").textContent,mins:mins};
+  }).sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:0});
+
+  var active="",jump=false,current=null,feed=document.getElementById("feed"),filterEl=document.getElementById("filter"),topics=document.getElementById("topics"),blogEl=document.getElementById("blog");
+  function tagBtns(tags,toggle){return tags.map(function(t){return '<button type="button" class="tag" data-tag="'+esc(t)+'"'+(toggle?' aria-pressed="'+(t===active)+'"':"")+'>#'+esc(t)+'</button>'}).join("")}
+  function renderFeed(){
+    var list=posts.filter(function(p){return !active||p.tags.indexOf(active)>=0}),html="",year="";
+    list.forEach(function(p,i){
+      var lead=!active&&i===0,y=p.date.slice(0,4);
+      if(!lead&&y!==year)html+='<p class="year">'+y+'</p>';
+      year=y;
+      html+='<article class="card'+(lead?" lead":"")+'"><a class="card-a" href="#'+p.id+'"><div class="thumb">'+svg(p.fig,lead?640:320,220,lead)+'</div><div><p class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time> · '+p.mins+' min read</p><h3>'+esc(p.title)+'</h3><p class="ex">'+esc(p.dek)+'</p>'+(lead?'<span class="more">Read the post →</span>':"")+'</div></a><div class="tags">'+tagBtns(p.tags,true)+'</div></article>';
+    });
+    feed.innerHTML=html;
+    filterEl.hidden=!active;
+    filterEl.innerHTML=active?'Showing #'+esc(active)+' · <button type="button" data-clear="1">show all</button>':"";
+  }
+  function renderTopics(){
+    var counts={};
+    posts.forEach(function(p){p.tags.forEach(function(t){counts[t]=(counts[t]||0)+1})});
+    topics.innerHTML=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||(a<b?-1:1)}).map(function(t){return '<button type="button" class="tag" data-tag="'+esc(t)+'" aria-pressed="'+(t===active)+'">#'+esc(t)+'<span class="n">'+counts[t]+'</span></button>'}).join("");
+  }
+  posts.forEach(function(p,i){
+    var foot=p.el.querySelector(".post-foot"),newer=posts[i-1],older=posts[i+1],nav="";
+    foot.querySelector(".tags").innerHTML=tagBtns(p.tags,false);
+    if(older)nav+='<a href="#'+older.id+'"><small>← older</small>'+esc(older.title)+'</a>';
+    if(newer)nav+='<a class="nx" href="#'+newer.id+'"><small>newer →</small>'+esc(newer.title)+'</a>';
+    foot.querySelector(".pn").innerHTML=nav;
+  });
+  [].forEach.call(document.querySelectorAll(".figbox[data-fig]"),function(b){b.innerHTML=svg(b.getAttribute("data-fig"),640,280,true)});
+  /* palettes page: the swatches, previews and copy buttons are built from this list */
+  var PAL=[
+    {name:"Okabe–Ito",kind:"categorical",preview:"lines",note:"Eight colors that stay distinct for the most common kinds of color blindness, from Okabe and Ito (2008). My default for lines and groups.",colors:["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#000000"],names:["orange","sky blue","bluish green","yellow","blue","vermillion","reddish purple","black"]},
+    {name:"Rainfall",kind:"sequential",preview:"heat",note:"Light to dark blue for amounts that only go up: rainfall, incidence, counts.",colors:["#EEF4FB","#D2E3F3","#A9CBE8","#77ACD9","#4A8BC4","#2A6AA8","#174A80"]},
+    {name:"Anomaly",kind:"diverging",preview:"bars",note:"Blue below normal, red above and a quiet grey in the middle. For temperature anomalies and ENSO indices.",colors:["#1F4E8C","#4A7FB5","#8FB3D9","#C9DBEE","#EFEEEA","#F6D2C4","#EA9C86","#D4644B","#A8321E"]},
+    {name:"This site",kind:"interface",preview:"ui",note:"The colors this page is built from, in light mode.",colors:["#FFFFFF","#FFFFFF","#1B1B1B","#62666D","#D8D8D3","#1F4F8F","#E1E8F2"],names:["paper","card","ink","muted","line","accent","tint"]},
+    {name:"Night sky",kind:"accent",preview:"words",note:"A night-sky palette.",colors:["#050506","#FFFFFF","#FF5D73","#FFD23F","#7BE0A0","#6EC5FF","#C58BFF","#FF9F43"],names:["sky","white","pink","yellow","mint","blue","violet","orange"]},
+    {name:"Attractors",kind:"accent",preview:"icons",icons:["blog","papers","talks","palettes","about"],bg:"#ffffff",ink:"#1b1b1b",note:"The colors of the menu icons, borrowed from plots of four chaotic attractors: Rössler, Thomas, Rucklidge and Halvorsen.",colors:["#D44C55","#387CBA","#3F8B77","#C1892E"],names:["blog","papers","talks","palettes"]},
+    {name:"Neon edges",kind:"accent",preview:"icons",note:"The fluorescent colors of the small icons in the Now list.",colors:["#CCFF00","#00FFC6","#FF3B5C","#7DF9FF"],names:["chart","books","coffee","cap"]}
+  ];
+  function pbox(o,bg){return '<svg viewBox="0 0 640 120" aria-hidden="true" focusable="false">'+(bg?'<rect width="640" height="120" fill="'+bg+'"/>':"")+o+'</svg>'}
+  var PREV={
+    lines:function(cs){
+      var o="";
+      cs.forEach(function(c,i){
+        var r=rng(11+i*7),y=120*(0.16+0.68*i/(cs.length-1)),a=[];
+        for(var k=0;k<=24;k++){y=Math.max(10,Math.min(110,y+(r()-0.5)*16));a.push([12+k*616/24,y])}
+        o+='<polyline points="'+pts(a)+'" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+      });
+      return pbox(o,"#ffffff");
+    },
+    heat:function(cs){
+      var o="",r=rng(5),cw=640/24,ch=30;
+      for(var y=0;y<4;y++)for(var x=0;x<24;x++){
+        var v=0.5+0.46*Math.sin(2*Math.PI*(x-3)/12)*(0.62+0.13*y)+0.14*(r()-0.5),k=Math.max(0,Math.min(cs.length-1,Math.floor(v*cs.length)));
+        o+='<rect x="'+f1(x*cw+1)+'" y="'+f1(y*ch+1)+'" width="'+f1(cw-2)+'" height="'+f1(ch-2)+'" rx="2" fill="'+cs[k]+'"/>';
+      }
+      return pbox(o,"#ffffff");
+    },
+    bars:function(cs){
+      var o="",r=rng(9),bw=640/48,m=(cs.length-1)/2;
+      for(var i=0;i<48;i++){
+        var a=Math.max(-1,Math.min(1,0.62*Math.sin(2*Math.PI*i/26)+0.25*Math.sin(2*Math.PI*i/9+1)+0.2*(r()-0.5))),bh=Math.max(1,Math.abs(a)*52);
+        o+='<rect x="'+f1(i*bw+1)+'" y="'+f1(a>0?60-bh:60)+'" width="'+f1(bw-2)+'" height="'+f1(bh)+'" fill="'+cs[Math.round(m+a*m)]+'"/>';
+      }
+      return pbox(o+'<line x1="0" y1="60" x2="640" y2="60" stroke="#8a8f96" stroke-width="1"/>',"#ffffff");
+    },
+    ui:function(cs){
+      return pbox('<rect x="18" y="16" width="380" height="88" rx="8" fill="'+cs[1]+'" stroke="'+cs[4]+'"/><rect x="36" y="32" width="210" height="13" rx="3" fill="'+cs[2]+'"/><rect x="36" y="56" width="320" height="7" rx="3" fill="'+cs[3]+'"/><rect x="36" y="70" width="270" height="7" rx="3" fill="'+cs[3]+'"/><rect x="36" y="86" width="92" height="7" rx="3" fill="'+cs[5]+'"/><rect x="424" y="28" width="104" height="34" rx="17" fill="'+cs[6]+'" stroke="'+cs[5]+'"/><circle cx="584" cy="45" r="18" fill="'+cs[2]+'"/><line x1="424" y1="88" x2="620" y2="88" stroke="'+cs[4]+'" stroke-width="2"/>',cs[0]);
+    },
+    icons:function(cs,p){
+      var ids=p.icons||p.names,n=ids.length,step=Math.min(90,540/Math.max(n-1,1)),x0=(640-((n-1)*step+60))/2,o="";
+      ids.forEach(function(id,i){o+='<use href="#i-'+id+'" x="'+f1(x0+i*step)+'" y="30" width="60" height="60"/>'});
+      var vars=p.icons?p.names.map(function(nm,i){return "--c-"+nm+":"+cs[i]}).join(";"):"";
+      return pbox('<g color="'+(p.ink||"#fff")+'" style="--sw:.8px;'+vars+'">'+o+'</g>',p.bg||"#0a0b0f");
+    },
+    words:function(cs){
+      var o="",r=rng(3),ws=["FIT THE MODEL","PLOT IT FIRST","RERUN IT","SAVE THE SEED","DRINK WATER","STOP TUNING","WRITE IT DOWN"];
+      for(var i=0;i<46;i++)o+='<circle cx="'+f1(r()*640)+'" cy="'+f1(r()*120)+'" r="'+f1(0.5+r()*1.3)+'" fill="#ffffff" opacity=".75"/>';
+      cs.slice(1).forEach(function(c,i){o+='<text x="'+(20+(i%2)*320)+'" y="'+(30+Math.floor(i/2)*26)+'" fill="'+c+'" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" font-size="21" letter-spacing="-.6">'+ws[i]+'</text>'});
+      return pbox(o,cs[0]);
+    }
+  };
+  var palHost=document.getElementById("pals"),palLive=document.getElementById("palstatus");
+  palHost.innerHTML=PAL.map(function(p,i){
+    var sw=p.colors.map(function(c,j){var nm=p.names?p.names[j]:"";return '<button type="button" class="sw" data-copy="'+c+'" aria-label="Copy '+c+(nm?", "+esc(nm):"")+'"><span class="chip" style="background:'+c+'"></span><span class="hex">'+c+'</span>'+(nm?'<span class="nm">'+esc(nm)+'</span>':"")+'</button>'}).join("");
+    return '<article class="pal"><div class="pal-top"><h2>'+esc(p.name)+' <span class="kind">'+esc(p.kind)+' · '+p.colors.length+' colors</span></h2><div class="copyrow"><button type="button" class="pill" data-pal="'+i+'" data-fmt="hex">copy all</button><button type="button" class="pill" data-pal="'+i+'" data-fmt="py">Python</button><button type="button" class="pill" data-pal="'+i+'" data-fmt="r">R</button></div></div><p class="pal-note">'+esc(p.note)+'</p><div class="strip" style="--n:'+p.colors.length+'">'+sw+'</div><div class="preview">'+PREV[p.preview](p.colors,p)+'</div></article>';
+  }).join("");
+  function flash(el,msg){
+    if(!el.hasAttribute("data-orig"))el.setAttribute("data-orig",el.textContent);
+    el.textContent=msg;el.classList.add("ok");
+    clearTimeout(el._t);el._t=setTimeout(function(){el.textContent=el.getAttribute("data-orig");el.classList.remove("ok")},1400);
+  }
+  function copyText(text,el){
+    function fail(){flash(el,"blocked");palLive.textContent="Copying is blocked here. The code is "+text}
+    try{navigator.clipboard.writeText(text).then(function(){flash(el,"copied ✓");palLive.textContent="Copied "+text},fail)}catch(e){fail()}
+  }
+  palHost.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    if(b.hasAttribute("data-copy")){copyText(b.getAttribute("data-copy"),b.querySelector(".hex"));return}
+    if(b.hasAttribute("data-fmt")){
+      var cs=PAL[+b.getAttribute("data-pal")].colors,f=b.getAttribute("data-fmt"),q=cs.map(function(c){return '"'+c+'"'}).join(", ");
+      copyText(f==="py"?"["+q+"]":f==="r"?"c("+q+")":cs.join(", "),b);
+    }
+  });
+
+  function toFeed(){var fh=document.querySelector(".feedhead"),t=fh.getBoundingClientRect().top;if(t<0||t>window.innerHeight*0.6)fh.scrollIntoView()}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("button[data-tag],button[data-clear]");
+    if(!b)return;
+    var t=b.getAttribute("data-tag")||"",inTopics=!!b.closest("#topics");
+    active=b.hasAttribute("data-clear")?"":(b.getAttribute("aria-pressed")==="true"?"":t);
+    renderFeed();renderTopics();
+    if(inTopics){var nb=topics.querySelector('[data-tag="'+t+'"]');if(nb)nb.focus({preventScroll:true})}
+    if(current===blogEl)toFeed();else{jump=true;location.hash="#blog"}
+  });
+
+  /* pages: one view at a time, chosen by the address (#papers, #post-...); old addresses still land somewhere sensible */
+  var views=[].slice.call(document.querySelectorAll(".view")),navLinks=[].slice.call(document.querySelectorAll(".emonav a"));
+  var alias={"":"cover",hello:"about",posts:"blog",now:"about",elsewhere:"about"};
+  function route(){
+    var h=location.hash.slice(1);
+    if(Object.prototype.hasOwnProperty.call(alias,h))h=alias[h];
+    document.documentElement.classList.toggle("cover-on",h==="cover");
+    if(h==="cover"){current=null;window.dispatchEvent(new Event("coveron"));return}
+    var el=document.getElementById(h);
+    if(!el||!el.classList.contains("view")){h="blog";el=blogEl}
+    if(el!==current){
+      current=el;
+      views.forEach(function(v){v.classList.toggle("on",v===el)});
+      var key=h.indexOf("post-")===0?"blog":h;
+      navLinks.forEach(function(a){if(a.getAttribute("href")==="#"+key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+      window.scrollTo(0,0);
+      window.dispatchEvent(new Event("resize"));
+    }
+    if(jump&&el===blogEl){jump=false;toFeed()}
+  }
+  renderFeed();renderTopics();
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+<script>
+/* Idle sky: after a few seconds without input the page turns into a night sky; any input brings it back. */
+(function(){
+  var cv=document.getElementById("night"), ctx=cv.getContext("2d"), root=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IDLE=8000, timer=0, fadeT=0, idle=false, raf=0, W=0, H=0, stars=[], shoot=[], next=2000;
+  function build(){
+    var d=window.devicePixelRatio||1;
+    W=window.innerWidth;H=window.innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    var n=Math.round(W*H/3200), s=11;
+    function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+    stars=[];
+    for(var i=0;i<n;i++)stars.push({x:rnd()*W,y:rnd()*H,r:0.4+Math.pow(rnd(),4)*2.0,p:rnd()*6.28,k:0.5+rnd()*1.8});
+    paint(0);
+  }
+  function paint(t){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle="#fff";
+    stars.forEach(function(s){ctx.globalAlpha=reduce?0.85:0.35+0.65*(0.5+0.5*Math.sin(t/1000*s.k+s.p));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.2832);ctx.fill()});
+    ctx.globalAlpha=1;
+    if(reduce)return;
+    if(t>next){shoot.push({x:Math.random()*W*0.6,y:Math.random()*H*0.4,vx:8+Math.random()*4,vy:3+Math.random()*2.5,life:1});next=t+3500+Math.random()*4000}
+    shoot=shoot.filter(function(m){return m.life>0});
+    shoot.forEach(function(m){m.x+=m.vx;m.y+=m.vy;m.life-=0.012;var g=ctx.createLinearGradient(m.x,m.y,m.x-m.vx*9,m.y-m.vy*9);g.addColorStop(0,"rgba(255,255,255,"+m.life+")");g.addColorStop(1,"rgba(255,255,255,0)");ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-m.vx*9,m.y-m.vy*9);ctx.stroke()});
+  }
+  function loop(t){paint(t);raf=idle?requestAnimationFrame(loop):0}
+  function fade(){if(reduce)return;root.classList.add("fade");clearTimeout(fadeT);fadeT=setTimeout(function(){root.classList.remove("fade")},1500)}
+  function goIdle(){if(root.classList.contains("cover-on"))return;idle=true;fade();root.classList.add("idle");if(!raf&&!reduce)raf=requestAnimationFrame(loop)}
+  function wake(){
+    if(idle){idle=false;fade();root.classList.remove("idle")}
+    clearTimeout(timer);timer=setTimeout(goIdle,IDLE);
+  }
+  ["mousemove","mousedown","keydown","wheel","touchstart","pointerdown","scroll"].forEach(function(e){window.addEventListener(e,wake,{passive:true})});
+  window.addEventListener("resize",build);
+  build();wake();
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById("themebtn");
+  var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+  function saved(){try{return localStorage.getItem("theme")}catch(e){return null}}
+  function current(){return root.getAttribute("data-theme")||(mq&&mq.matches?"dark":"light")}
+  function paint(){var d=current()==="dark",next=d?"light":"dark";
+    btn.querySelector("use").setAttribute("href",d?"#i-sun":"#i-moon");
+    btn.setAttribute("aria-label","Switch to "+next+" mode");btn.querySelector(".tip").textContent=next+" mode"}
+  var t=saved(); if(t==="light"||t==="dark")root.setAttribute("data-theme",t);
+  paint(); if(mq&&mq.addEventListener)mq.addEventListener("change",paint);
+  btn.addEventListener("click",function(){var n=current()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}paint()});
+})();
+</script>
+<script>
+/* Cover background: a starling murmuration simulated with the Flock2 model of R. Hoetzlein (2024),
+   "Flock2: A model for orientation-based social flocking", Journal of Theoretical Biology
+   (github.com/ramakarl/flock2, MIT licence), re-implemented here in plain JavaScript.
+   Each bird looks for its 7 nearest neighbours within 10 m and a 240 degree field of view and turns what it sees
+   into a wish to yaw and pitch: avoid the nearest bird, align with the neighbours, drift toward them, and turn back
+   toward a slowly roaming roost when it has few neighbours (the edge of the flock). A small fixed-wing flight model
+   (lift, drag, thrust, gravity, banking, directional stability) then flies it there. Constants are the paper's defaults.
+   The air is a periodic box the size of the screen (and 60 m deep): a bird leaving one edge comes back on the
+   opposite one, and neighbours are found across the edges (minimum-image convention). */
+(function(){
+  var root=document.documentElement,cov=document.getElementById("cover"),vid=cov.querySelector(".cover-video"),cv=cov.querySelector(".cover-canvas"),ctx=cv.getContext("2d");
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  vid.addEventListener("playing",function(){cov.classList.add("has-video")});
+  if(vid.getAttribute("src")){var pl=vid.play();if(pl&&pl.catch)pl.catch(function(){})}
+
+  var DEG=180/Math.PI,RAD=Math.PI/180;
+  var DT=.005,MASS=.08,POWER=.2173,VMIN=5,VMAX=18,PMIN=-20,PMAX=20,FOV2=Math.cos(120*RAD)*Math.cos(120*RAD),NB=7,
+      BCNT=120,BAMT=.4,AVOID=.01,AVOIDCTR=3,ALIGN=.4,COH=.001,WING=.0224,LIFT=.5714,DRAG=.1731,SAFE=2,
+      PDECAY=.95,PITCHMIN=-40,PITCHMAX=20,REACT=DT*1000/4000,STAB=.8,RHO=1.225,R2=100;
+  var LX=150,LY=80,LZ=60,CX=0,CY=0,CZ=0;       /* box size (m) and the flock's centre */
+  var N=0,PX,PY,PZ,VX,VY,VZ,FX,FY,FZ,UX,UY,UZ,SX,SY,SZ,TR,TP,TH,PW,QX,QY,QZ,WX,WY,WZ,RN,NJ,HN;
+  /* periodic grid of cells at least 5 m wide for the neighbour search */
+  var GX=0,GY=0,GZ=0,GT=0,CSX=5,CSY=5,CSZ=5,gstart,gfill,gidx,gcell,spx,spy,spz,spos;
+  var sd=new Float64Array(NB),sj=new Int32Array(NB),tmp=[0,0,0];
+
+  function wrap(a){a%=360;return a>180?a-360:a<-180?a+360:a}
+  function cl1(v){return v>1?1:v<-1?-1:v}
+  function mi(d,L){return d>L/2?d-L:d<-L/2?d+L:d}           /* minimum image */
+  function md(v,L){v%=L;return v<0?v+L:v}
+  function rot(vx,vy,vz,kx,ky,kz,a){ /* Rodrigues: rotate v about unit axis k by a radians, result in tmp */
+    var c=Math.cos(a),s=Math.sin(a),d=(kx*vx+ky*vy+kz*vz)*(1-c);
+    tmp[0]=vx*c+(ky*vz-kz*vy)*s+kx*d;tmp[1]=vy*c+(kz*vx-kx*vz)*s+ky*d;tmp[2]=vz*c+(kx*vy-ky*vx)*s+kz*d}
+
+  function box(lx,ly){ /* (re)size the periodic box and its grid; birds keep their place modulo the new size */
+    LX=lx;LY=ly;GX=Math.max(5,Math.floor(LX/5));GY=Math.max(5,Math.floor(LY/5));GZ=Math.max(5,Math.floor(LZ/5));
+    CSX=LX/GX;CSY=LY/GY;CSZ=LZ/GZ;GT=GX*GY*GZ;gstart=new Int32Array(GT+1);gfill=new Int32Array(GT);
+    for(var i=0;i<N;i++){PX[i]=md(PX[i],LX);PY[i]=md(PY[i],LY);PZ[i]=md(PZ[i],LZ)}
+  }
+  function reset(n){
+    var F=function(){return new Float64Array(n)};
+    PX=F();PY=F();PZ=F();VX=F();VY=F();VZ=F();FX=F();FY=F();FZ=F();UX=F();UY=F();UZ=F();SX=F();SY=F();SZ=F();
+    TR=F();TP=F();TH=F();PW=F();QX=F();QY=F();QZ=F();WX=F();WY=F();WZ=F();
+    RN=new Int32Array(n);NJ=new Int32Array(n);HN=new Int32Array(n);gidx=new Int32Array(n);gcell=new Int32Array(n);
+    spx=new Float64Array(n);spy=new Float64Array(n);spz=new Float64Array(n);spos=new Int32Array(n);N=n;
+    var r=Math.cbrt(n/.03*3/(4*Math.PI)),h0=Math.random()*360;
+    for(var i=0;i<n;i++){
+      var u,v,w;do{u=Math.random()*2-1;v=Math.random()*2-1;w=Math.random()*2-1}while(u*u+v*v+w*w>1);
+      PX[i]=md(LX*.5+u*r*1.3,LX);PY[i]=md(LY*.5+v*r*.6,LY);PZ[i]=md(LZ/2+w*r*.8,LZ);
+      var hd=(h0+(Math.random()-.5)*50)*RAD;
+      FX[i]=Math.cos(hd);FY[i]=0;FZ[i]=Math.sin(hd);UX[i]=0;UY[i]=1;UZ[i]=0;SX[i]=-FZ[i];SY[i]=0;SZ[i]=FX[i];
+      VX[i]=FX[i]*10;VY[i]=0;VZ[i]=FZ[i]*10;TH[i]=hd*DEG;PW[i]=1;
+    }
+  }
+  /* the roost: the point edge birds turn back toward (fixed in Flock2). Here it drifts slowly across the periodic sky,
+     meandering, so the whole murmuration travels, leaves one edge of the screen and comes back on the other. */
+  var simt=0,RX0=0,RY0=0,RDIR=Math.random()*6.283;
+  function centre(n){ /* advances the roost by n steps: its heading meanders through every direction, so it roams the whole sky */
+    simt+=n*DT;var a=RDIR+1.7*Math.sin(simt*.031)+1.1*Math.sin(simt*.083+1);
+    RX0+=Math.cos(a)*6*n*DT;RY0+=Math.sin(a)*4.5*n*DT;
+    CX=md(LX*.5+RX0,LX);CY=md(LY*.5+RY0,LY);CZ=LZ/2}
+
+  function neighbours(part,parts){ /* rebuilds the grid, then refreshes one share of the birds (ids part, part+parts, ...) */
+    var i,c,x,y,z,k;
+    gstart.fill(0);
+    for(i=0;i<N;i++){
+      x=PX[i]/CSX|0;y=PY[i]/CSY|0;z=PZ[i]/CSZ|0;if(x>=GX)x=GX-1;if(y>=GY)y=GY-1;if(z>=GZ)z=GZ-1;
+      c=(z*GY+y)*GX+x;gcell[i]=c;gstart[c+1]++}
+    for(c=0;c<GT;c++)gstart[c+1]+=gstart[c];
+    gfill.set(gstart.subarray(0,GT));
+    for(i=0;i<N;i++){k=gfill[gcell[i]]++;gidx[k]=i;spos[i]=k;spx[k]=PX[i];spy[k]=PY[i];spz[k]=PZ[i]}  /* positions copied in cell order */
+    var hx=LX/2,hy=LY/2,hz=LZ/2;
+    for(i=part;i<N;i+=parts){
+      var px=PX[i],py=PY[i],pz=PZ[i],vl=Math.sqrt(VX[i]*VX[i]+VY[i]*VY[i]+VZ[i]*VZ[i])||1,dx=VX[i]/vl,dy=VY[i]/vl,dz=VZ[i]/vl;
+      c=gcell[i];var me=spos[i],ke,cx=c%GX,cy=(c/GX|0)%GY,cz=c/(GX*GY)|0,n=0,rn=0,ax=0,ay=0,az=0;
+      for(var oz=-2;oz<=2;oz++){var lo=(cz+oz)*CSZ,g=lo>pz?lo-pz:pz>lo+CSZ?pz-lo-CSZ:0,dz2=g*g;if(dz2>=R2)continue;var zz=(cz+oz+GZ)%GZ;
+       for(var oy=-2;oy<=2;oy++){lo=(cy+oy)*CSY;g=lo>py?lo-py:py>lo+CSY?py-lo-CSY:0;var dy2=g*g+dz2;if(dy2>=R2)continue;var row=(zz*GY+(cy+oy+GY)%GY)*GX;
+        for(var ox=-2;ox<=2;ox++){lo=(cx+ox)*CSX;g=lo>px?lo-px:px>lo+CSX?px-lo-CSX:0;if(g*g+dy2>=R2)continue;var cc=row+(cx+ox+GX)%GX;  /* skip cells wholly outside 10 m */
+          for(k=gstart[cc],ke=gstart[cc+1];k<ke;k++){
+            if(k===me)continue;
+            var ex=spx[k]-px,ey=spy[k]-py,ez=spz[k]-pz;
+            if(ex>hx)ex-=LX;else if(ex<-hx)ex+=LX;if(ey>hy)ey-=LY;else if(ey<-hy)ey+=LY;if(ez>hz)ez-=LZ;else if(ez<-hz)ez+=LZ;
+            var d2=ex*ex+ey*ey+ez*ez;
+            if(d2>=R2||d2===0)continue;
+            var dt=ex*dx+ey*dy+ez*dz;if(dt<0&&dt*dt>=FOV2*d2)continue;  /* outside the 240 degree field of view */
+            rn++;
+            if(n<NB||d2<sd[n-1]){var m=n<NB?n:NB-1;while(m>0&&sd[m-1]>d2){sd[m]=sd[m-1];sj[m]=sj[m-1];m--}sd[m]=d2;sj[m]=gidx[k];if(n<NB)n++}
+          }}}}
+      RN[i]=rn;HN[i]=n;NJ[i]=n?sj[0]:-1;
+      var bx=0,by=0,bz=0;
+      for(k=0;k<n;k++){var q=sj[k];ax+=mi(PX[q]-px,LX);ay+=mi(PY[q]-py,LY);az+=mi(PZ[q]-pz,LZ);bx+=VX[q];by+=VY[q];bz+=VZ[q]}
+      if(n){QX[i]=ax/n;QY[i]=ay/n;QZ[i]=az/n;WX[i]=bx/n;WY[i]=by/n;WZ[i]=bz/n}   /* Q: offset to the neighbours' centre */
+    }
+  }
+
+  function steer(i,ex,ey,ez,amt){ /* world direction -> yaw and pitch in the bird's own frame, added to its targets */
+    var l=Math.sqrt(ex*ex+ey*ey+ez*ez);if(!l)return;ex/=l;ey/=l;ez/=l;
+    var lx=ex*FX[i]+ey*FY[i]+ez*FZ[i],ly=ex*UX[i]+ey*UY[i]+ez*UZ[i],lz=ex*SX[i]+ey*SY[i]+ez*SZ[i];
+    TH[i]+=Math.atan2(lz,lx)*DEG*amt;TP[i]+=Math.asin(cl1(ly))*DEG*amt}
+
+  function advance(){
+    var i;
+    for(i=0;i<N;i++){
+      var px=PX[i],py=PY[i],pz=PZ[i];
+      if(RN[i]>0){
+        var j=NJ[i];
+        if(j>=0){var ex=mi(PX[j]-px,LX),ey=mi(PY[j]-py,LY),ez=mi(PZ[j]-pz,LZ),l=Math.sqrt(ex*ex+ey*ey+ez*ez);
+          if(l<SAFE&&l>0){steer(i,ex,ey,ez,-AVOID/Math.max(1,Math.min(l*l,100)));PW[i]=AVOIDCTR}}
+        if(PW[i]<PMIN)PW[i]=PMIN;if(PW[i]>PMAX)PW[i]=PMAX;
+        if(HN[i]){steer(i,WX[i],WY[i],WZ[i],ALIGN);steer(i,QX[i],QY[i],QZ[i],COH)}
+      }
+      if(RN[i]<BCNT)steer(i,mi(CX-px,LX),mi(CY-py,LY),mi(CZ-pz,LZ),BAMT*(BCNT-RN[i])/BCNT);
+    }
+    for(i=0;i<N;i++){
+      var fx=FX[i],fy=FY[i],fz=FZ[i],ux=UX[i],uy=UY[i],uz=UZ[i],sx=SX[i],sy=SY[i],sz=SZ[i];
+      var vx=VX[i],vy=VY[i],vz=VZ[i],sp=Math.sqrt(vx*vx+vy*vy+vz*vz),wx=fx,wy=fy,wz=fz;
+      if(sp>0){wx=vx/sp;wy=vy/sp;wz=vz/sp}
+      if(sp<VMIN)sp=VMIN;if(sp>VMAX)sp=VMAX;
+      /* body angles: heading, pitch, roll */
+      var head=Math.atan2(fz,fx)*DEG,pitch=Math.asin(cl1(fy))*DEG;
+      var lrx=-fz,lrz=fx,ll=Math.sqrt(lrx*lrx+lrz*lrz)||1;lrx/=ll;lrz/=ll;
+      var roll=Math.atan2(ux*lrx+uz*lrz,ux*(-lrz*fy)+uy*(lrz*fx-lrx*fz)+uz*(lrx*fy))*DEG;
+      /* targets: bank into the turn, level out, limit pitch */
+      var th=wrap(TH[i]);TH[i]=th;var herr=wrap(th-head);TR[i]=herr*.5;
+      var tp=TP[i]*PDECAY;if(tp<PITCHMIN)tp=PITCHMIN;if(tp>PITCHMAX)tp=PITCHMAX;if(Math.abs(tp)<1e-4)tp=0;TP[i]=tp;
+      /* as in Flock2, the control angles (degrees) times the reaction factor are applied as radians */
+      var aR=(TR[i]-roll)*REACT,aP=(tp-pitch)*REACT,aY=herr*REACT;
+      rot(ux,uy,uz,fx,fy,fz,aR);var nux=tmp[0],nuy=tmp[1],nuz=tmp[2];
+      rot(sx,sy,sz,fx,fy,fz,aR);var nsx=tmp[0],nsy=tmp[1],nsz=tmp[2];
+      rot(wx,wy,wz,-ux,-uy,-uz,aY);rot(tmp[0],tmp[1],tmp[2],sx,sy,sz,aP);
+      wx=tmp[0];wy=tmp[1];wz=tmp[2];var wl=Math.sqrt(wx*wx+wy*wy+wz*wz)||1;wx/=wl;wy/=wl;wz/=wl;
+      vx=wx*sp;vy=wy*sp;vz=wz*sp;
+      /* forces: lift along the body's up, drag against motion, thrust forward, gravity */
+      var q=.5*RHO*sp*sp,aoa=Math.acos(cl1(fx*wx+fy*wy+fz*wz))*DEG+1;
+      var L=(Math.sin(aoa*.1)+.5)*q*LIFT*WING,D=q*DRAG*WING,T=PW[i]*POWER;
+      var gx=(ux*L-wx*D+fx*T)/MASS,gy=(uy*L-wy*D+fy*T)/MASS-9.8,gz=(uz*L-wz*D+fz*T)/MASS;
+      /* periodic edges: leave one side, come back on the other */
+      var px=md(PX[i]+vx*DT,LX),py=md(PY[i]+vy*DT,LY),pz=md(PZ[i]+vz*DT,LZ);
+      vx+=gx*DT;vy+=gy*DT;vz+=gz*DT;
+      /* directional stability: the body turns most of the way toward its direction of motion */
+      var vl=Math.sqrt(vx*vx+vy*vy+vz*vz)||1,mx=vx/vl,my=vy/vl,mz=vz/vl;
+      var kx=fy*mz-fz*my,ky=fz*mx-fx*mz,kz=fx*my-fy*mx,ks=Math.sqrt(kx*kx+ky*ky+kz*kz);
+      if(ks>1e-9){var ang=Math.atan2(ks,fx*mx+fy*my+fz*mz)*STAB;kx/=ks;ky/=ks;kz/=ks;
+        rot(fx,fy,fz,kx,ky,kz,ang);fx=tmp[0];fy=tmp[1];fz=tmp[2];
+        rot(nux,nuy,nuz,kx,ky,kz,ang);nux=tmp[0];nuy=tmp[1];nuz=tmp[2]}
+      /* keep the frame orthonormal */
+      var fl=Math.sqrt(fx*fx+fy*fy+fz*fz)||1;fx/=fl;fy/=fl;fz/=fl;
+      nsx=fy*nuz-fz*nuy;nsy=fz*nux-fx*nuz;nsz=fx*nuy-fy*nux;var sl=Math.sqrt(nsx*nsx+nsy*nsy+nsz*nsz)||1;nsx/=sl;nsy/=sl;nsz/=sl;
+      nux=nsy*fz-nsz*fy;nuy=nsz*fx-nsx*fz;nuz=nsx*fy-nsy*fx;
+      FX[i]=fx;FY[i]=fy;FZ[i]=fz;UX[i]=nux;UY[i]=nuy;UZ[i]=nuz;SX[i]=nsx;SY[i]=nsy;SZ[i]=nsz;
+      PX[i]=px;PY[i]=py;PZ[i]=pz;VX[i]=vx;VY[i]=vy;VZ[i]=vz;
+    }
+  }
+
+  /* view: the box seen side-on and edge to edge, so what leaves one side of the screen comes back on the other */
+  var W=0,H=0,raf=0,slow=10,frames=0,odd=0;
+  function size(){var d=window.devicePixelRatio||1;W=cov.clientWidth;H=cov.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    var ppm=Math.max(W,H)/150;box(W/ppm,H/ppm)}     /* about 150 m across the longer side of the screen */
+  function draw(){
+    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+    var sx=W/LX,sy=H/LY,i;
+    /* each bird: a short white dash along its direction of flight; nearer birds are larger and brighter (three depth bands) */
+    ctx.lineCap="round";
+    for(var band=0;band<3;band++){
+      var Z0=band*LZ/3,Z1=Z0+LZ/3,Z=.7+band*.3;
+      ctx.strokeStyle="rgba(255,255,255,"+(.45+band*.22)+")";ctx.lineWidth=1.3+band*.5;ctx.beginPath();
+      for(i=0;i<N;i++){
+        if(PZ[i]<Z0||PZ[i]>=Z1)continue;
+        var X=PX[i]*sx,Y=H-PY[i]*sy,dx=VX[i],dy=-VY[i],dl=Math.sqrt(dx*dx+dy*dy)||1,l=.75*Z;
+        dx=dx/dl*l;dy=dy/dl*l;
+        ctx.moveTo(X-dx,Y-dy);ctx.lineTo(X+dx+.01,Y+dy)}
+      ctx.stroke()}
+  }
+  /* frame budget: on a 120 Hz screen a frame lasts about 8 ms, so the neighbour search is spread over 4 frames
+     instead of 2 (same work per second), and birds are dropped if a frame's work no longer fits */
+  var fi=16.7,parts=2;
+  function tick(n){ /* n steps of 5 ms */
+    var t0=performance.now();centre(n);odd=(odd+1)%parts;neighbours(odd,parts);for(var k=0;k<n;k++)advance();
+    return performance.now()-t0}
+  function budget(ms){
+    slow=slow*.95+ms*.05;
+    }  /* birds are no longer dropped on slow devices: the full flock is kept */
+  /* real time: as many 5 ms steps as the time since the last frame (200 steps a second), at most 4 a frame */
+  var last=0,acc=0,SPEED=1.6;   /* playback: 1.6 x real time, so the birds look faster without changing the model */
+  function loop(ts){
+    var dt=last?Math.min(.05,(ts-last)/1000):1/60;last=ts;acc=Math.min(acc+dt*SPEED,6*DT);
+    var n=Math.floor(acc/DT+1e-6);acc-=n*DT;if(n<1)n=1;
+    if(dt<.03)fi=fi*.95+dt*1000*.05;parts=fi<11?4:2;
+    var t0=performance.now();tick(n);draw();budget(performance.now()-t0);
+    raf=root.classList.contains("cover-on")&&!cov.classList.contains("has-video")?requestAnimationFrame(loop):0;if(!raf)last=0}
+  function start(){
+    size();
+    if(!N){reset(W*H>500000?2200:1300);centre(0);neighbours(0,1);for(var k=0;k<20;k++)tick(2)}
+    if(reduce){for(var m=0;m<150;m++)tick(2);draw();return}
+    if(!raf)raf=requestAnimationFrame(loop)}
+  window.addEventListener("resize",function(){if(root.classList.contains("cover-on")&&N){size();draw()}});
+  window.addEventListener("coveron",start);
+  if(root.classList.contains("cover-on"))start();
+})();
+</script>
+<script>
+/* Palette from a picture: the image is shrunk to about 20,000 pixels, the colours are clustered with k-means in CIELAB
+   (so "close" means close to the eye) or, if chosen, in plain RGB, and the cluster centres come back as hex codes, largest share first. */
+(function(){
+  var file=document.getElementById("ip-file"),drop=document.getElementById("ip-drop"),kIn=document.getElementById("ip-k"),kOut=document.getElementById("ip-kv"),
+      out=document.getElementById("ip-out"),img=document.getElementById("ip-img"),strip=document.getElementById("ip-strip"),bar=document.getElementById("ip-bar"),
+      copy=document.getElementById("ip-copy"),sortB=document.getElementById("ip-sort"),live=document.getElementById("palstatus"),kind=document.getElementById("ip-kind");
+  var lab=null,res=[],url="",space="lab";
+  function lin(c){c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}
+  function f(t){return t>.008856?Math.cbrt(t):7.787*t+16/116}
+  function toLab(r,g,b){r=lin(r);g=lin(g);b=lin(b);
+    var x=f((r*.4124+g*.3576+b*.1805)/.95047),y=f(r*.2126+g*.7152+b*.0722),z=f((r*.0193+g*.1192+b*.9505)/1.08883);
+    return [116*y-16,500*(x-y),200*(y-z)]}
+  function hex(r,g,b){return "#"+[r,g,b].map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return (v<16?"0":"")+v.toString(16)}).join("").toUpperCase()}
+  function read(im){
+    var sc=Math.min(1,Math.sqrt(20000/(im.naturalWidth*im.naturalHeight))),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc));
+    var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);
+    var d=x.getImageData(0,0,w,h).data,n=0,L=new Float32Array(w*h*3),R=new Uint8Array(w*h*3),G=new Float32Array(w*h*3);
+    for(var i=0;i<d.length;i+=4){if(d[i+3]<128)continue;var l=toLab(d[i],d[i+1],d[i+2]);L[n*3]=l[0];L[n*3+1]=l[1];L[n*3+2]=l[2];R[n*3]=d[i];R[n*3+1]=d[i+1];R[n*3+2]=d[i+2];G[n*3]=d[i];G[n*3+1]=d[i+1];G[n*3+2]=d[i+2];n++}
+    lab={L:L,G:G,R:R,n:n}}
+  function kmeans(k){
+    var L=space==="rgb"?lab.G:lab.L,R=lab.R,n=lab.n,C=new Float64Array(k*3),as=new Int32Array(n),i,j,s=12345;  /* clustering coordinates: CIELAB or plain RGB */
+    function rnd(){s=(s*16807)%2147483647;return s/2147483647}
+    /* k-means++ seeding, seeded so the same picture gives the same palette */
+    var d2=new Float64Array(n).fill(Infinity),p=Math.floor(rnd()*n);
+    for(j=0;j<k;j++){C[j*3]=L[p*3];C[j*3+1]=L[p*3+1];C[j*3+2]=L[p*3+2];var tot=0;
+      for(i=0;i<n;i++){var a=L[i*3]-C[j*3],b=L[i*3+1]-C[j*3+1],c=L[i*3+2]-C[j*3+2],dd=a*a+b*b+c*c;if(dd<d2[i])d2[i]=dd;tot+=d2[i]}
+      var r=rnd()*tot;for(p=0;p<n-1;p++){r-=d2[p];if(r<=0)break}}
+    for(var it=0;it<16;it++){
+      var S=new Float64Array(k*3),cnt=new Float64Array(k),moved=0;
+      for(i=0;i<n;i++){var best=0,bd=Infinity;for(j=0;j<k;j++){var a2=L[i*3]-C[j*3],b2=L[i*3+1]-C[j*3+1],c2=L[i*3+2]-C[j*3+2],e=a2*a2+b2*b2+c2*c2;if(e<bd){bd=e;best=j}}
+        if(as[i]!==best){as[i]=best;moved++}S[best*3]+=L[i*3];S[best*3+1]+=L[i*3+1];S[best*3+2]+=L[i*3+2];cnt[best]++}
+      for(j=0;j<k;j++)if(cnt[j]){C[j*3]=S[j*3]/cnt[j];C[j*3+1]=S[j*3+1]/cnt[j];C[j*3+2]=S[j*3+2]/cnt[j]}
+      if(!moved)break}
+    /* report each cluster as the average of its pixels in RGB, with its share of the picture */
+    var acc=new Float64Array(k*4),out=[];
+    for(i=0;i<n;i++){j=as[i];acc[j*4]+=R[i*3];acc[j*4+1]+=R[i*3+1];acc[j*4+2]+=R[i*3+2];acc[j*4+3]++}
+    for(j=0;j<k;j++)if(acc[j*4+3]){var rr=acc[j*4]/acc[j*4+3],gg=acc[j*4+1]/acc[j*4+3],bb=acc[j*4+2]/acc[j*4+3];out.push({hex:hex(rr,gg,bb),share:acc[j*4+3]/n,L:toLab(rr,gg,bb)[0]})}
+    return out}
+  function render(){
+    var k=+kIn.value;kOut.value=k;if(!lab||!lab.n)return;
+    res=kmeans(k);var lightSort=sortB.getAttribute("aria-pressed")==="true";
+    res.sort(lightSort?function(a,b){return b.L-a.L}:function(a,b){return b.share-a.share});
+    strip.style.setProperty("--n",res.length);
+    strip.innerHTML=res.map(function(c){return '<button type="button" class="sw" data-ipcopy="'+c.hex+'" title="Copy '+c.hex+'"><span class="chip" style="background:'+c.hex+'"></span><span class="hex">'+c.hex+'</span><span class="nm">'+Math.round(c.share*100)+'%</span></button>'}).join("");
+    bar.innerHTML=res.map(function(c){return '<span style="background:'+c.hex+';width:'+(c.share*100).toFixed(2)+'%"></span>'}).join("");
+    kind.textContent="extract · "+res.length+" colors";out.hidden=false;copy.hidden=false;
+    live.textContent="Found "+res.length+" colours: "+res.map(function(c){return c.hex}).join(", ")}
+  function load(fl){
+    if(!fl||!/^image\//.test(fl.type)){live.textContent="That file is not a picture.";return}
+    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(fl);
+    var im=new Image();im.onload=function(){try{read(im);img.src=url;render()}catch(e){live.textContent="That picture could not be read."}};
+    im.onerror=function(){live.textContent="That picture could not be read."};im.src=url}
+  file.addEventListener("change",function(){load(file.files[0])});
+  ["dragenter","dragover"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove("over")})});
+  drop.addEventListener("drop",function(e){e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
+  kIn.addEventListener("input",render);
+  [].forEach.call(document.querySelectorAll(".ip-space .pill"),function(b){b.addEventListener("click",function(){
+    space=b.getAttribute("data-space");[].forEach.call(document.querySelectorAll(".ip-space .pill"),function(o){o.setAttribute("aria-pressed",o===b?"true":"false")});render()})});
+  sortB.addEventListener("click",function(){sortB.setAttribute("aria-pressed",sortB.getAttribute("aria-pressed")==="true"?"false":"true");sortB.textContent=sortB.getAttribute("aria-pressed")==="true"?"sort by share":"sort by lightness";render()});
+  function flash(el,msg){if(!el)return;var o=el.textContent;el.textContent=msg;el.classList.add("ok");setTimeout(function(){el.textContent=o;el.classList.remove("ok")},1200)}
+  function copyText(t,el){function fail(){flash(el,"blocked");live.textContent="Copying is blocked here. The code is "+t}
+    try{navigator.clipboard.writeText(t).then(function(){flash(el,"copied ✓");live.textContent="Copied "+t},fail)}catch(e){fail()}}
+  document.getElementById("imgpal").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    if(b.hasAttribute("data-ipcopy")){copyText(b.getAttribute("data-ipcopy"),b.querySelector(".hex"));return}
+    if(b.hasAttribute("data-ipfmt")){var f=b.getAttribute("data-ipfmt"),cs=res.map(function(c){return c.hex}),q=cs.map(function(c){return '"'+c+'"'}).join(", ");
+      copyText(f==="py"?"["+q+"]":f==="r"?"c("+q+")":cs.join(", "),b)}});
+})();
+</script>
+<footer class="copyright" style="text-align:center;color:var(--muted);font-size:.8rem;padding:2.5rem 1rem 2rem">© All rights reserved</footer>
+</body>
+</html>
