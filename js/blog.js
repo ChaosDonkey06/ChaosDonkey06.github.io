@@ -20,6 +20,15 @@
       o+='<line class="f-ax" x1="'+p+'" y1="'+y0+'" x2="'+(w-p)+'" y2="'+y0+'"/><polyline class="f-ln" points="'+pts(line)+'"/>';
       return [o,"cases ~ rain(t−2) + temp(t)"];
     },
+    births:function(w,h,lab){
+      var x0=18,x1=w-18,y0=h-20,top=lab?46:18,ph=y0-top,v=[655,665,677,659,669,661,648,657,649,643,629,617,574,516,454,442],o="",a=[],e=[];
+      var X=function(i){return x0+i/15*(x1-x0)},Y=function(b){return y0-(b-400)/300*ph};
+      o+='<line class="f-ax" x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'"/>';
+      v.forEach(function(b,i){a.push([X(i),Y(b)])});
+      [643,661,671,671,670,667,663].forEach(function(b,i){e.push([X(i+9),Y(b)])});
+      o+='<polyline class="f-dash" fill="none" points="'+pts(e)+'"/><polyline class="f-ln" points="'+pts(a)+'"/><circle class="f-dot" cx="'+f1(X(15))+'" cy="'+f1(Y(442))+'" r="5"/>';
+      return [o,"births, 2010–2025"];
+    },
     decay:function(w,h,lab){
       var x0=18,x1=w-18,y0=h-20,top=lab?46:18,ph=y0-top,thr=f1(y0-0.3*ph),o="";
       o+='<line class="f-ax" x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y0+'"/><line class="f-ax" x1="'+x0+'" y1="'+top+'" x2="'+x0+'" y2="'+y0+'"/>';

@@ -227,3 +227,40 @@ button.pill{cursor:pointer;line-height:1.5}
 @media (max-width:560px){.body{font-size:18.5px}.dek{font-size:20px}.pn{grid-template-columns:1fr}.pn .nx{grid-column:auto}.body blockquote{font-size:22px}}
 
 .foot{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--muted)}
+
+/* inline data figures in posts */
+.figbox.svgfig{aspect-ratio:auto;padding:6px 4px}
+.f-lab{font-family:var(--mono);font-size:14px;fill:var(--muted)}
+.f-lab.ink{fill:var(--ink)}
+.f-lab.small{font-size:12.5px}
+.f-grid{stroke:var(--line);stroke-width:1}
+.f-ln2.strong{opacity:1;stroke-width:2;stroke-dasharray:6 5}
+.f-dsh2{fill:none;stroke:var(--muted);stroke-width:2;opacity:.75}
+.f-barc{fill:var(--muted);opacity:.45}
+.f-barc.neg{fill:var(--c-blog,#D44C55);opacity:.9}
+.f-barc.neg.soft{opacity:.55}
+.f-barc.tot{fill:var(--ink);opacity:.85}
+.f-key.a{fill:var(--accent)}
+.f-key.b{fill:var(--c-palettes,#C1892E)}
+.figbox.svgfig svg{height:auto}
+.f-band{fill:var(--accent);opacity:.14}
+.f-fc{fill:none;stroke-width:2.4;stroke-dasharray:7 4;stroke-linecap:round}
+.f-fc.c1{stroke:var(--accent)}
+.f-fc.c2{stroke:var(--c-talks,#3F8B77)}
+.f-fc.c3{stroke:var(--c-palettes,#C1892E)}
+.f-lab.c1{fill:var(--accent)}.f-lab.c2{fill:var(--c-talks,#3F8B77)}.f-lab.c3{fill:var(--c-palettes,#C1892E)}
+.f-ln.ink{stroke:var(--ink)}.f-dot.ink{fill:var(--ink)}
+.f-fit{fill:none;stroke-width:2.4;stroke-linecap:round}.f-fit.c2{stroke:var(--c-talks,#3F8B77)}.f-fit.c3{stroke:var(--c-palettes,#C1892E)}
+.f-fit.c1{stroke:var(--accent)}
+.f-dot.muted{fill:var(--muted)}.f-dot.neg{fill:var(--c-blog,#D44C55)}
+.f-dot.c1{fill:var(--accent)}.f-dot.c2{fill:var(--c-talks,#3F8B77)}.f-dot.c3{fill:var(--c-palettes,#C1892E)}
+.f-seg{stroke:var(--muted);stroke-width:1.6;opacity:.6}
+.f-hl{fill:var(--tint)}
+.f-fit.muted{stroke:var(--muted)}.f-fit.thick{stroke-width:3.2}.f-lab.muted{fill:var(--muted)}
+.f-map{fill:var(--c-blog,#D44C55);stroke:var(--card);stroke-width:.8}
+.f-map.base{fill:var(--line);fill-opacity:.55}
+.f-edge{stroke:var(--accent);stroke-linecap:round;opacity:.55}
+.f-node{fill:var(--accent);stroke:var(--card);stroke-width:1.2}
+.f-lab.big{font-size:18px}
+math[display="block"]{margin:16px 0;overflow-x:auto;overflow-y:hidden;font-size:1.05em}
+.refs{font-size:16px;line-height:1.5}.refs li{margin:6px 0}
