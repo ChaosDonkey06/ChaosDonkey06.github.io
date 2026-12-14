@@ -62,6 +62,8 @@
   ["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(){drop.classList.remove("over")})});
   drop.addEventListener("drop",function(e){e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files[0])load(e.dataTransfer.files[0])});
   kIn.addEventListener("input",render);
+  var mIn=document.getElementById("ip-mask"),mOut=document.getElementById("ip-mv");
+  mIn.addEventListener("input",function(){mOut.value=mIn.value+"%";if(clust)clust.style.opacity=mIn.value/100});
   [].forEach.call(document.querySelectorAll(".ip-space .pill"),function(b){b.addEventListener("click",function(){
     space=b.getAttribute("data-space");[].forEach.call(document.querySelectorAll(".ip-space .pill"),function(o){o.setAttribute("aria-pressed",o===b?"true":"false")});render()})});
   sortB.addEventListener("click",function(){sortB.setAttribute("aria-pressed",sortB.getAttribute("aria-pressed")==="true"?"false":"true");sortB.textContent=sortB.getAttribute("aria-pressed")==="true"?"sort by share":"sort by lightness";render()});
