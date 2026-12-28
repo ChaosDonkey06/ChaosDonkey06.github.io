@@ -50,7 +50,7 @@
     strip.style.setProperty("--n",res.length);
     strip.innerHTML=res.map(function(c){return '<button type="button" class="sw" data-ipcopy="'+c.hex+'" title="Copy '+c.hex+'"><span class="chip" style="background:'+c.hex+'"></span><span class="hex">'+c.hex+'</span><span class="nm">'+Math.round(c.share*100)+'%</span></button>'}).join("");
     bar.innerHTML=res.map(function(c){return '<span style="background:'+c.hex+';width:'+(c.share*100).toFixed(2)+'%"></span>'}).join("");
-    kind.textContent="extract · "+res.length+" colors";out.hidden=false;copy.hidden=false;
+    kind.textContent="extract · "+res.length+" colours";out.hidden=false;copy.hidden=false;
     live.textContent="Found "+res.length+" colours: "+res.map(function(c){return c.hex}).join(", ")}
   function load(fl){
     if(!fl||!/^image\//.test(fl.type)){live.textContent="That file is not a picture.";return}

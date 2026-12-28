@@ -82,7 +82,7 @@
   var posts=[].slice.call(document.querySelectorAll("article.post")).map(function(a){
     var words=(a.querySelector(".body").textContent.match(/\S+/g)||[]).length,mins=Math.max(1,Math.ceil(words/200)),rt=a.querySelector(".rt");
     if(rt)rt.textContent=" · "+mins+" min read";
-    return {id:a.id,el:a,date:a.getAttribute("data-date"),fig:a.getAttribute("data-fig"),tags:(a.getAttribute("data-tags")||"").split(/\s+/).filter(Boolean),title:a.querySelector("h1").textContent,dek:a.querySelector(".dek").textContent,mins:mins};
+    return {id:a.id,el:a,date:a.getAttribute("data-date"),fig:a.getAttribute("data-fig"),tags:(a.getAttribute("data-tags")||"").split(/\s+/).filter(Boolean),title:a.querySelector("h1").textContent,dek:a.querySelector(".dek").textContent,mins:mins,sample:/sample post/.test(a.querySelector(".post-head .meta").textContent)};
   }).sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:0});
 
   var active="",jump=false,current=null,feed=document.getElementById("feed"),filterEl=document.getElementById("filter"),topics=document.getElementById("topics"),blogEl=document.getElementById("blog");
@@ -93,7 +93,7 @@
       var lead=!active&&i===0,y=p.date.slice(0,4);
       if(!lead&&y!==year)html+='<p class="year">'+y+'</p>';
       year=y;
-      html+='<article class="card'+(lead?" lead":"")+'"><a class="card-a" href="#'+p.id+'"><div class="thumb">'+svg(p.fig,lead?640:320,220,lead)+'</div><div><p class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time> · '+p.mins+' min read</p><h3>'+esc(p.title)+'</h3><p class="ex">'+esc(p.dek)+'</p>'+(lead?'<span class="more">Read the post →</span>':"")+'</div></a><div class="tags">'+tagBtns(p.tags,true)+'</div></article>';
+      html+='<article class="card'+(lead?" lead":"")+'"><a class="card-a" href="#'+p.id+'"><div class="thumb">'+svg(p.fig,lead?640:320,220,lead)+'</div><div><p class="meta"><time datetime="'+p.date+'">'+fmt(p.date)+'</time> · '+p.mins+' min read'+(p.sample?' · sample post':'')+'</p><h3>'+esc(p.title)+'</h3><p class="ex">'+esc(p.dek)+'</p>'+(lead?'<span class="more">Read the post →</span>':"")+'</div></a><div class="tags">'+tagBtns(p.tags,true)+'</div></article>';
     });
     feed.innerHTML=html;
     filterEl.hidden=!active;
@@ -114,13 +114,13 @@
   [].forEach.call(document.querySelectorAll(".figbox[data-fig]"),function(b){b.innerHTML=svg(b.getAttribute("data-fig"),640,280,true)});
   /* palettes page: the swatches, previews and copy buttons are built from this list */
   var PAL=[
-    {name:"Okabe–Ito",kind:"categorical",preview:"lines",note:"Eight colors that stay distinct for the most common kinds of color blindness, from Okabe and Ito (2008). My default for lines and groups.",colors:["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#000000"],names:["orange","sky blue","bluish green","yellow","blue","vermillion","reddish purple","black"]},
+    {name:"Okabe–Ito",kind:"categorical",preview:"lines",note:"Eight colours that stay distinct for the most common kinds of colour blindness, from Okabe and Ito (2008). My default for lines and groups.",colors:["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#000000"],names:["orange","sky blue","bluish green","yellow","blue","vermillion","reddish purple","black"]},
     {name:"Rainfall",kind:"sequential",preview:"heat",note:"Light to dark blue for amounts that only go up: rainfall, incidence, counts.",colors:["#EEF4FB","#D2E3F3","#A9CBE8","#77ACD9","#4A8BC4","#2A6AA8","#174A80"]},
     {name:"Anomaly",kind:"diverging",preview:"bars",note:"Blue below normal, red above and a quiet grey in the middle. For temperature anomalies and ENSO indices.",colors:["#1F4E8C","#4A7FB5","#8FB3D9","#C9DBEE","#EFEEEA","#F6D2C4","#EA9C86","#D4644B","#A8321E"]},
-    {name:"This site",kind:"interface",preview:"ui",note:"The colors this page is built from, in light mode.",colors:["#FFFFFF","#FFFFFF","#1B1B1B","#62666D","#D8D8D3","#1F4F8F","#E1E8F2"],names:["paper","card","ink","muted","line","accent","tint"]},
+    {name:"This site",kind:"interface",preview:"ui",note:"The colours this page is built from, in light mode.",colors:["#FFFFFF","#FFFFFF","#1B1B1B","#62666D","#D8D8D3","#1F4F8F","#E1E8F2"],names:["paper","card","ink","muted","line","accent","tint"]},
     {name:"Night sky",kind:"accent",preview:"words",note:"A night-sky palette.",colors:["#050506","#FFFFFF","#FF5D73","#FFD23F","#7BE0A0","#6EC5FF","#C58BFF","#FF9F43"],names:["sky","white","pink","yellow","mint","blue","violet","orange"]},
-    {name:"Attractors",kind:"accent",preview:"icons",icons:["blog","papers","talks","palettes","about"],bg:"#ffffff",ink:"#1b1b1b",note:"The colors of the menu icons, borrowed from plots of four chaotic attractors: Rössler, Thomas, Rucklidge and Halvorsen.",colors:["#D44C55","#387CBA","#3F8B77","#C1892E"],names:["blog","papers","talks","palettes"]},
-    {name:"Neon edges",kind:"accent",preview:"icons",note:"The fluorescent colors of the small icons in the Now list.",colors:["#CCFF00","#00FFC6","#FF3B5C","#7DF9FF"],names:["chart","books","coffee","cap"]}
+    {name:"Attractors",kind:"accent",preview:"icons",icons:["blog","papers","talks","palettes","about"],bg:"#ffffff",ink:"#1b1b1b",note:"The colours of the menu icons, borrowed from plots of four chaotic attractors: Rössler, Thomas, Rucklidge and Halvorsen.",colors:["#D44C55","#387CBA","#3F8B77","#C1892E"],names:["blog","papers","talks","palettes"]},
+    {name:"Neon edges",kind:"accent",preview:"icons",note:"The fluorescent colours of the small icons in the Now list.",colors:["#CCFF00","#00FFC6"],names:["chart","books"]}
   ];
   function pbox(o,bg){return '<svg viewBox="0 0 640 120" aria-hidden="true" focusable="false">'+(bg?'<rect width="640" height="120" fill="'+bg+'"/>':"")+o+'</svg>'}
   var PREV={
@@ -159,8 +159,7 @@
       return pbox('<g color="'+(p.ink||"#fff")+'" style="--sw:.8px;'+vars+'">'+o+'</g>',p.bg||"#0a0b0f");
     },
     words:function(cs){
-      var o="",r=rng(3),ws=["FIT THE MODEL","PLOT IT FIRST","RERUN IT","SAVE THE SEED","DRINK WATER","STOP TUNING","WRITE IT DOWN"];
-      for(var i=0;i<46;i++)o+='<circle cx="'+f1(r()*640)+'" cy="'+f1(r()*120)+'" r="'+f1(0.5+r()*1.3)+'" fill="#ffffff" opacity=".75"/>';
+      var o="",ws=["FIT THE MODEL","PLOT IT FIRST","RERUN IT","SAVE THE SEED","DRINK WATER","STOP TUNING","WRITE IT DOWN"];
       cs.slice(1).forEach(function(c,i){o+='<text x="'+(20+(i%2)*320)+'" y="'+(30+Math.floor(i/2)*26)+'" fill="'+c+'" font-family="IBM Plex Sans, system-ui, sans-serif" font-weight="600" font-size="21" letter-spacing="-.6">'+ws[i]+'</text>'});
       return pbox(o,cs[0]);
     }
@@ -168,7 +167,7 @@
   var palHost=document.getElementById("pals"),palLive=document.getElementById("palstatus");
   palHost.innerHTML=PAL.map(function(p,i){
     var sw=p.colors.map(function(c,j){var nm=p.names?p.names[j]:"";return '<button type="button" class="sw" data-copy="'+c+'" aria-label="Copy '+c+(nm?", "+esc(nm):"")+'"><span class="chip" style="background:'+c+'"></span><span class="hex">'+c+'</span>'+(nm?'<span class="nm">'+esc(nm)+'</span>':"")+'</button>'}).join("");
-    return '<article class="pal"><div class="pal-top"><h2>'+esc(p.name)+' <span class="kind">'+esc(p.kind)+' · '+p.colors.length+' colors</span></h2><div class="copyrow"><button type="button" class="pill" data-pal="'+i+'" data-fmt="hex">copy all</button><button type="button" class="pill" data-pal="'+i+'" data-fmt="py">Python</button><button type="button" class="pill" data-pal="'+i+'" data-fmt="r">R</button></div></div><p class="pal-note">'+esc(p.note)+'</p><div class="strip" style="--n:'+p.colors.length+'">'+sw+'</div><div class="preview">'+PREV[p.preview](p.colors,p)+'</div></article>';
+    return '<article class="pal"><div class="pal-top"><h2>'+esc(p.name)+' <span class="kind">'+esc(p.kind)+' · '+p.colors.length+' colours</span></h2><div class="copyrow"><button type="button" class="pill" data-pal="'+i+'" data-fmt="hex">copy all</button><button type="button" class="pill" data-pal="'+i+'" data-fmt="py">Python</button><button type="button" class="pill" data-pal="'+i+'" data-fmt="r">R</button></div></div><p class="pal-note">'+esc(p.note)+'</p><div class="strip" style="--n:'+p.colors.length+'">'+sw+'</div><div class="preview">'+PREV[p.preview](p.colors,p)+'</div></article>';
   }).join("");
   function flash(el,msg){
     if(!el.hasAttribute("data-orig"))el.setAttribute("data-orig",el.textContent);
